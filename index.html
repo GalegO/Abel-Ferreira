@@ -10,7 +10,7 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <!-- Google Fonts: Plus Jakarta Sans -->
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <script>
@@ -84,9 +84,7 @@
             width: 100%;
             height: 410px;
         }
-        /* ZERO HOVER JITTER ON SVG NODES:
-           Never apply CSS scale() transform on SVG <g> elements with child text.
-           Use pure SVG stroke, brightness, and drop-shadow transitions with fill-box! */
+        /* ZERO HOVER JITTER ON SVG NODES */
         .svg-zone-node {
             cursor: pointer;
             transform-box: fill-box;
@@ -101,7 +99,7 @@
         }
         .svg-zone-node:hover circle.main-bubble {
             stroke: #ffffff;
-            stroke-width: 4px;
+            stroke-width: 3.5px;
             fill-opacity: 1;
         }
     </style>
@@ -109,11 +107,10 @@
 <body class="min-h-screen flex flex-col selection:bg-emerald-600 selection:text-white">
 
     <!-- =====================================================================
-         1. TOP EXECUTIVE HEADER & 7 NAVIGATION TABS
+         1. CABEÇALHO EXECUTIVO & NAVEGAÇÃO POR 7 ABAS NO TOPO
          ===================================================================== -->
     <header class="sticky top-0 z-40 bg-[#03120b]/95 backdrop-blur-md border-b border-[#113f2b] shadow-2xl">
         <div class="max-w-7xl mx-auto px-4 lg:px-8 py-3.5 flex flex-col md:flex-row items-center justify-between gap-4">
-            <!-- Brand & Title -->
             <div class="flex items-center gap-3.5">
                 <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-[#006437] to-[#02381e] flex items-center justify-center border border-[#d4af37] shadow-lg shrink-0">
                     <i class="fa-solid fa-shield-halved text-2xl text-[#d4af37]"></i>
@@ -124,7 +121,7 @@
                         <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 flex items-center gap-1">
                             <i class="fa-solid fa-trophy"></i> 13 Títulos Oficiais
                         </span>
-                        <span class="text-[11px] text-slate-400 hidden sm:inline">• Auditado até 07/12/2026 (Pré-Intercontinental FIFA)</span>
+                        <span class="text-[11px] text-slate-400 hidden sm:inline">• Auditado até 07/12/2026</span>
                     </div>
                     <h1 class="text-lg md:text-2xl font-extrabold tracking-tight text-white mt-0.5">
                         Era Abel Ferreira & Comissão Portuguesa <span class="text-emerald-400 font-normal text-xs md:text-sm">(05/11/2020 – 07/12/2026)</span>
@@ -132,7 +129,6 @@
                 </div>
             </div>
 
-            <!-- Action Buttons -->
             <div class="flex items-center gap-2.5 self-end md:self-auto">
                 <button onclick="resetAllFilters()" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-[#082217] hover:bg-[#0e3624] text-emerald-300 border border-emerald-600/50 transition flex items-center gap-1.5 shadow-sm">
                     <i class="fa-solid fa-rotate-left"></i> Resetar Filtros
@@ -143,7 +139,7 @@
             </div>
         </div>
 
-        <!-- 7 Navigation Tabs Directly Below Header -->
+        <!-- 7 Abas -->
         <nav class="bg-[#051a10] border-t border-[#113f2b] px-4 lg:px-8 py-2 overflow-x-auto">
             <div class="max-w-7xl mx-auto flex items-center gap-2 min-w-max">
                 <button onclick="switchTab('macro')" id="tabBtn-macro" class="tab-btn tab-active px-3.5 py-2 rounded-lg text-xs font-bold border border-transparent transition flex items-center gap-2">
@@ -153,7 +149,7 @@
                     <i class="fa-solid fa-futbol text-emerald-400"></i> 2. Eficiência Ofensiva & Defensiva
                 </button>
                 <button onclick="switchTab('titulos')" id="tabBtn-titulos" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-bold text-slate-300 hover:bg-[#082217] border border-[#113f2b] transition flex items-center gap-2">
-                    <i class="fa-solid fa-trophy text-[#d4af37]"></i> 3. Títulos, Finais & Mundiais
+                    <i class="fa-solid fa-trophy text-[#d4af37]"></i> 3. Títulos, Finais & Mata-Matas
                 </button>
                 <button onclick="switchTab('classicos')" id="tabBtn-classicos" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-bold text-slate-300 hover:bg-[#082217] border border-[#113f2b] transition flex items-center gap-2">
                     <i class="fa-solid fa-fire-flame-curved text-orange-400"></i> 4. Clássicos & Rivais
@@ -177,10 +173,9 @@
     <main class="flex-1 max-w-7xl w-full mx-auto px-4 lg:px-8 py-5 space-y-6">
 
         <!-- =================================================================
-             UNIFIED CONTROL PANEL: 5 GLOBAL FILTERS + 6 KPI CARDS DIRECTLY ATTACHED
+             2. PAINEL DE 5 FILTROS GLOBAIS DINÂMICOS + 6 CARDS DE KPIS
              ================================================================= -->
         <section class="bi-card rounded-2xl p-4 sm:p-5 space-y-4">
-            <!-- 5 Global Filters -->
             <div class="bg-[#04150d] rounded-xl p-3.5 border border-[#113f2b]">
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
                     <!-- Filter 1: Comando Técnico -->
@@ -189,8 +184,8 @@
                             <i class="fa-solid fa-user-tie mr-1"></i> 1. Comando Técnico
                         </label>
                         <select id="filterComando" onchange="applyGlobalFilters()" class="w-full bg-[#082217] text-xs font-semibold text-white rounded-lg px-3 py-2 border border-emerald-700/60 focus:outline-none focus:border-emerald-400">
-                            <option value="all">Comissão Técnica Completa (468 j)</option>
-                            <option value="abel">Abel Ferreira (À beira do campo - 422 j)</option>
+                            <option value="all">Comissão Completa (468 j)</option>
+                            <option value="abel">Abel Ferreira à beira (422 j)</option>
                             <option value="aux">Auxiliares Diretos (46 j)</option>
                         </select>
                     </div>
@@ -201,31 +196,31 @@
                             <i class="fa-regular fa-calendar-days mr-1"></i> 2. Temporada (Ano)
                         </label>
                         <select id="filterAno" onchange="applyGlobalFilters()" class="w-full bg-[#082217] text-xs font-semibold text-white rounded-lg px-3 py-2 border border-emerald-700/60 focus:outline-none focus:border-emerald-400">
-                            <option value="all">Todas as Temporadas (2020 - 2026)</option>
+                            <option value="all">Todas (2020 - 2026)</option>
                             <option value="2020">2020 (Chegada Nov/20 - 27 j)</option>
                             <option value="2021">2021 (Bi Liberta & Mundial - 74 j)</option>
                             <option value="2022">2022 (Paulista, Recopa, Bras. - 74 j)</option>
                             <option value="2023">2023 (Supercopa, Paulista, Bi Bras. - 73 j)</option>
                             <option value="2024">2024 (Tri Paulista, Vice Bras. - 67 j)</option>
-                            <option value="2025">2025 (Super Mundial EUA & 3 Vices - 72 j)</option>
+                            <option value="2025">2025 (Super Mundial EUA & Vices - 72 j)</option>
                             <option value="2026">2026 (Tríplice Coroa: Paul., Lib., CDB - 81 j)</option>
                         </select>
                     </div>
 
-                    <!-- Filter 3: Competição (All 8 tournaments included) -->
+                    <!-- Filter 3: Competição -->
                     <div>
                         <label class="block text-[11px] font-bold uppercase tracking-wider text-emerald-400 mb-1">
                             <i class="fa-solid fa-medal mr-1"></i> 3. Competição
                         </label>
                         <select id="filterComp" onchange="applyGlobalFilters()" class="w-full bg-[#082217] text-xs font-semibold text-white rounded-lg px-3 py-2 border border-emerald-700/60 focus:outline-none focus:border-emerald-400">
-                            <option value="all">Todas as Competições (468 j)</option>
-                            <option value="paulista">🔴 Campeonato Paulista (95 j)</option>
-                            <option value="brasileiro">🟢 Campeonato Brasileiro Série A (230 j)</option>
+                            <option value="all">Todos (468 j)</option>
+                            <option value="paulista">🔴 Paulista (95 j)</option>
+                            <option value="brasileiro">🟢 Brasileiro (230 j)</option>
                             <option value="copadobrasil">🟡 Copa do Brasil (45 j)</option>
-                            <option value="libertadores">🔵 Copa Libertadores da América (82 j)</option>
-                            <option value="mundial">⚪ Mundial / Copa Intercontinental FIFA (4 j)</option>
-                            <option value="supermundial">🟢 Super Mundial de Clubes FIFA 2025 (5 j)</option>
-                            <option value="recopasuper">🏆 Recopa Sul-Americana & Supercopa (7 j)</option>
+                            <option value="libertadores">🔵 Libertadores (82 j)</option>
+                            <option value="mundial">⚪ Mundial (4 j)</option>
+                            <option value="supermundial">🟢 Super Mundial (5 j)</option>
+                            <option value="recopasuper">🏆 Recopa / Supercopa (7 j)</option>
                         </select>
                     </div>
 
@@ -235,10 +230,10 @@
                             <i class="fa-solid fa-location-dot mr-1"></i> 4. Mando de Campo
                         </label>
                         <select id="filterMando" onchange="applyGlobalFilters()" class="w-full bg-[#082217] text-xs font-semibold text-white rounded-lg px-3 py-2 border border-emerald-700/60 focus:outline-none focus:border-emerald-400">
-                            <option value="all">Todos os Mandos</option>
+                            <option value="all">Todos</option>
                             <option value="casa">Mandante (Allianz Parque / Barueri)</option>
                             <option value="fora">Visitante</option>
-                            <option value="neutro">Campo Neutro / Finais & Mundiais FIFA</option>
+                            <option value="neutro">Campo Neutro</option>
                         </select>
                     </div>
 
@@ -248,28 +243,27 @@
                             <i class="fa-solid fa-crosshairs mr-1"></i> 5. Recorte / Cenário
                         </label>
                         <select id="filterCenario" onchange="applyGlobalFilters()" class="w-full bg-[#082217] text-xs font-semibold text-white rounded-lg px-3 py-2 border border-amber-500/50 focus:outline-none focus:border-amber-400">
-                            <option value="all">Todos os Cenários (100%)</option>
-                            <option value="matamata">Apenas Mata-Matas & Finais</option>
-                            <option value="g12">Contra G-12 / Clássicos</option>
-                            <option value="internacional">Jogos Internacionais (CONMEBOL/FIFA)</option>
-                            <option value="saiufrente">Jogos em que Saiu na Frente (1x0)</option>
+                            <option value="all">Todos (100%)</option>
+                            <option value="matamata">Mata-Matas & Finais</option>
+                            <option value="g12">Clássicos & G-12</option>
+                            <option value="saiufrente">Saiu na Frente (1x0)</option>
                         </select>
                     </div>
                 </div>
 
-                <!-- Active Filter Status Bar -->
+                <!-- Status Bar -->
                 <div class="mt-3 pt-2.5 border-t border-[#113f2b] flex flex-wrap items-center justify-between gap-2 text-xs">
                     <div id="activeFilterBadge" class="flex items-center gap-2 text-emerald-300">
                         <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                        <span>Filtro Ativo: <strong>Comissão Técnica Completa • 2020–2026 • Todas as Competições • Todos os Mandos • Todos os Cenários</strong></span>
+                        <span>Filtro Ativo: <strong>Comissão Completa • 2020–2026 • Todos • Todos • Todos</strong></span>
                     </div>
                     <span class="text-[11px] text-slate-400">
-                        <i class="fa-solid fa-check-double text-[#d4af37] mr-1"></i> Auditado até 07/12/2026 (272V + 110E + 86D = 468 jogos | Intercontinental 2026 estreia 09/12 vs Toluca)
+                        <i class="fa-solid fa-check-double text-[#d4af37] mr-1"></i> Auditado até 07/12/2026 (272V + 110E + 86D = 468 jogos)
                     </span>
                 </div>
             </div>
 
-            <!-- 6 Directly Connected KPI Cards -->
+            <!-- 6 KPI Cards -->
             <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5">
                 <!-- KPI 1 -->
                 <div class="bg-[#04150d] border border-[#113f2b] rounded-xl p-3.5 flex flex-col justify-between">
@@ -292,7 +286,7 @@
                         <span id="kpiEmpates" class="text-xs font-bold text-slate-300">110E</span>
                         <span id="kpiDerrotas" class="text-xs font-bold text-rose-400">86D</span>
                     </div>
-                    <div id="kpiTaxaVitoria" class="text-[11px] text-emerald-300 font-medium">58,1% taxa de vitórias</div>
+                    <div id="kpiTaxaVitoria" class="text-[11px] text-emerald-300 font-medium">58,1% vitórias</div>
                 </div>
 
                 <!-- KPI 3 -->
@@ -312,20 +306,20 @@
                         <i class="fa-solid fa-futbol text-emerald-400"></i>
                     </div>
                     <div id="kpiGolsPro" class="text-2xl lg:text-3xl font-extrabold text-white my-1">791</div>
-                    <div id="kpiMediaPro" class="text-[11px] text-emerald-400 font-medium">Média: <strong>1,69</strong> gol / jogo</div>
+                    <div id="kpiMediaPro" class="text-[11px] text-emerald-400 font-medium">Média: <strong>1,69</strong> / jogo</div>
                 </div>
 
-                <!-- KPI 5 -->
-                <div class="bg-[#04150d] border border-[#113f2b] rounded-xl p-3.5 flex flex-col justify-between">
+                <!-- KPI 5: Gols Sofridos / Saldo Explícito (SG +414) -->
+                <div class="bg-[#04150d] border border-[#113f2b] rounded-xl p-3.5 flex flex-col justify-between" title="Saldo de Gols = Gols Marcados (GP) menos Gols Sofridos (GC)">
                     <div class="flex items-center justify-between text-[11px] text-slate-400 font-bold uppercase">
-                        <span>Sofridos / Saldo</span>
+                        <span>Gols Sofridos / Saldo</span>
                         <i class="fa-solid fa-shield-halved text-rose-400"></i>
                     </div>
-                    <div class="my-1 flex items-baseline gap-2">
+                    <div class="my-1 flex items-baseline gap-2 flex-wrap">
                         <span id="kpiGolsContra" class="text-2xl lg:text-3xl font-extrabold text-rose-400">377</span>
-                        <span id="kpiSaldo" class="text-xs font-extrabold px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-700/60">+414</span>
+                        <span id="kpiSaldo" class="text-xs font-extrabold px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-600/70">SG +414</span>
                     </div>
-                    <div id="kpiMediaContra" class="text-[11px] text-slate-400">Média sofrido: <strong>0,81</strong> / jogo</div>
+                    <div id="kpiSaldoLegenda" class="text-[10px] text-slate-300 leading-tight">791 GP − 377 GC = <strong class="text-emerald-400">+414 Saldo de Gols</strong></div>
                 </div>
 
                 <!-- KPI 6 -->
@@ -334,17 +328,17 @@
                         <span>Clean Sheets</span>
                         <i class="fa-solid fa-lock text-[#d4af37]"></i>
                     </div>
-                    <div id="kpiCleanSheets" class="text-2xl lg:text-3xl font-extrabold text-white my-1">210</div>
-                    <div id="kpiCleanSheetsPct" class="text-[11px] text-[#d4af37] font-medium"><strong>44,9%</strong> sem sofrer gol</div>
+                    <div id="kpiCleanSheets" class="text-2xl lg:text-3xl font-extrabold text-white my-1">211</div>
+                    <div id="kpiCleanSheetsPct" class="text-[11px] text-[#d4af37] font-medium"><strong>45,1%</strong> sem sofrer gol</div>
                 </div>
             </div>
         </section>
 
         <!-- =================================================================
-             TAB 1: VISÃO MACRO & GERAL
+             3. ABA 1: VISÃO MACRO & GERAL
              ================================================================= -->
         <section id="tab-macro" class="tab-content space-y-6">
-            <!-- Main Position Chart (Exact Label Order & Colors, Solid Lines Only, Integer Y-Axis) -->
+            <!-- Gráfico Evolução das Posições Finais por Campeonato (2020 - 2026) -->
             <div class="bi-card rounded-2xl p-5">
                 <div class="mb-4">
                     <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#d4af37]">Gráfico de Performance Competitiva • Eixo X: Ano | Eixo Y: Posição Final</span>
@@ -352,7 +346,7 @@
                         Evolução das Posições Finais por Campeonato (2020 – 2026)
                     </h2>
                     <p class="text-xs text-slate-400 leading-relaxed mt-1">
-                        Ordem e cores padronizadas: <strong class="text-[#ef4444]">Paulista (Vermelho)</strong>, <strong class="text-[#10b981]">Brasileiro (Verde)</strong>, <strong class="text-[#facc15]">Copa do Brasil (Amarelo)</strong>, <strong class="text-[#38bdf8]">Libertadores (Azul)</strong>, <strong class="text-white">Mundial (Branco: 4º em 2020, Vice em 2021; ed. 2026 estreia em 09/12 vs Toluca)</strong> e <strong class="text-[#a3e635]">Super Mundial (Verde Limão: Quartas de final nos EUA 2025)</strong>.
+                        Ordem e cores exatas (linhas sólidas, eixo Y inteiro): <strong class="text-[#ef4444]">Paulista (Vermelho)</strong>, <strong class="text-[#10b981]">Brasileiro (Verde)</strong>, <strong class="text-[#facc15]">Copa do Brasil (Amarelo)</strong>, <strong class="text-[#3b82f6]">Libertadores (Azul)</strong>, <strong class="text-white">Mundial (Branco)</strong> e <strong class="text-[#a3e635]">Super Mundial (Verde Limão)</strong>.
                     </p>
                 </div>
                 <div class="chart-box-lg">
@@ -360,34 +354,32 @@
                 </div>
             </div>
 
-            <!-- Complete 8-Competition Breakdown Grid (All Tournaments Audited) -->
+            <!-- Raio-X por Competição -->
             <div class="bi-card rounded-2xl p-5">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
                     <div>
                         <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-400">Consolidado Oficial por Competição</span>
                         <h3 class="text-base font-extrabold text-white">Raio-X de Todos os 8 Torneios da Era Abel Ferreira (Soma = 468 Jogos)</h3>
                     </div>
-                    <span class="text-xs text-slate-400">Clique em qualquer competição no Filtro 3 acima para isolar seus indicadores</span>
+                    <span class="text-xs text-slate-400">Use o Filtro 3 acima para isolar qualquer torneio</span>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 text-xs">
-                    <!-- 1. Paulista -->
                     <div class="bg-[#04150d] rounded-xl p-3.5 border-l-4 border-l-[#ef4444] border border-[#113f2b]">
                         <div class="flex items-center justify-between font-extrabold text-white">
-                            <span class="text-[#ef4444]">1. Campeonato Paulista</span>
+                            <span class="text-[#ef4444]">1. Paulista</span>
                             <span class="px-2 py-0.5 rounded bg-red-950 text-red-300 text-[10px]">4 Títulos 🏆</span>
                         </div>
                         <div class="mt-2 flex justify-between text-slate-300">
                             <span><strong>95</strong> Jogos (58V-22E-15D)</span>
                             <strong class="text-white">68,8%</strong>
                         </div>
-                        <div class="mt-1 text-[11px] text-slate-400">161 GP • 68 GC (+93) • Tetra: 22, 23, 24, 26</div>
+                        <div class="mt-1 text-[11px] text-slate-400">161 GP • 68 GC (+93) • Campeão: 22, 23, 24, 26</div>
                     </div>
 
-                    <!-- 2. Brasileiro -->
                     <div class="bg-[#04150d] rounded-xl p-3.5 border-l-4 border-l-[#10b981] border border-[#113f2b]">
                         <div class="flex items-center justify-between font-extrabold text-white">
-                            <span class="text-[#10b981]">2. Brasileirão Série A</span>
+                            <span class="text-[#10b981]">2. Brasileiro</span>
                             <span class="px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 text-[10px]">2 Títulos 🏆</span>
                         </div>
                         <div class="mt-2 flex justify-between text-slate-300">
@@ -397,7 +389,6 @@
                         <div class="mt-1 text-[11px] text-slate-400">376 GP • 196 GC (+180) • Bi: 22, 23 | 3x Vice</div>
                     </div>
 
-                    <!-- 3. Copa do Brasil -->
                     <div class="bg-[#04150d] rounded-xl p-3.5 border-l-4 border-l-[#facc15] border border-[#113f2b]">
                         <div class="flex items-center justify-between font-extrabold text-white">
                             <span class="text-[#facc15]">3. Copa do Brasil</span>
@@ -410,11 +401,10 @@
                         <div class="mt-1 text-[11px] text-slate-400">63 GP • 41 GC (+22) • Campeão: 2020 e 2026</div>
                     </div>
 
-                    <!-- 4. Libertadores -->
-                    <div class="bg-[#04150d] rounded-xl p-3.5 border-l-4 border-l-[#38bdf8] border border-[#113f2b]">
+                    <div class="bg-[#04150d] rounded-xl p-3.5 border-l-4 border-l-[#3b82f6] border border-[#113f2b]">
                         <div class="flex items-center justify-between font-extrabold text-white">
-                            <span class="text-[#38bdf8]">4. Copa Libertadores</span>
-                            <span class="px-2 py-0.5 rounded bg-sky-950 text-sky-300 text-[10px]">3 Títulos 🏆</span>
+                            <span class="text-[#3b82f6]">4. Libertadores</span>
+                            <span class="px-2 py-0.5 rounded bg-blue-950 text-blue-300 text-[10px]">3 Títulos 🏆</span>
                         </div>
                         <div class="mt-2 flex justify-between text-slate-300">
                             <span><strong>82</strong> Jogos (54V-17E-11D)</span>
@@ -423,23 +413,21 @@
                         <div class="mt-1 text-[11px] text-slate-400">169 GP • 55 GC (+114) • Tri: 20, 21, 26 | Vice: 25</div>
                     </div>
 
-                    <!-- 5. Mundial FIFA -->
                     <div class="bg-[#04150d] rounded-xl p-3.5 border-l-4 border-l-[#ffffff] border border-[#113f2b]">
                         <div class="flex items-center justify-between font-extrabold text-white">
-                            <span class="text-white">5. Mundial FIFA</span>
+                            <span class="text-white">5. Mundial</span>
                             <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-200 text-[10px]">Vice 2021 🥈</span>
                         </div>
                         <div class="mt-2 flex justify-between text-slate-300">
                             <span><strong>4</strong> Jogos (1V-1E-2D)</span>
                             <strong class="text-white">33,3%</strong>
                         </div>
-                        <div class="mt-1 text-[11px] text-slate-400">3 GP • 3 GC (0) • 4º em 2020, Vice em 2021 (2026 inicia 09/12)</div>
+                        <div class="mt-1 text-[11px] text-slate-400">3 GP • 3 GC (0) • 4º em 2020, Vice em 2021</div>
                     </div>
 
-                    <!-- 6. Super Mundial FIFA -->
                     <div class="bg-[#04150d] rounded-xl p-3.5 border-l-4 border-l-[#a3e635] border border-[#113f2b]">
                         <div class="flex items-center justify-between font-extrabold text-white">
-                            <span class="text-[#a3e635]">6. Super Mundial 2025</span>
+                            <span class="text-[#a3e635]">6. Super Mundial</span>
                             <span class="px-2 py-0.5 rounded bg-lime-950 text-lime-300 text-[10px]">Quartas EUA</span>
                         </div>
                         <div class="mt-2 flex justify-between text-slate-300">
@@ -449,7 +437,6 @@
                         <div class="mt-1 text-[11px] text-slate-400">6 GP • 4 GC (+2) • 1º Grupo A, 1x0 Botafogo, 1x2 Chelsea</div>
                     </div>
 
-                    <!-- 7. Recopa Sul-Americana -->
                     <div class="bg-[#04150d] rounded-xl p-3.5 border-l-4 border-l-[#d4af37] border border-[#113f2b]">
                         <div class="flex items-center justify-between font-extrabold text-white">
                             <span class="text-[#d4af37]">7. Recopa Sul-Am.</span>
@@ -462,7 +449,6 @@
                         <div class="mt-1 text-[11px] text-slate-400">7 GP • 5 GC (+2) • Vice 2021 (pên.) e Campeão 2022</div>
                     </div>
 
-                    <!-- 8. Supercopa do Brasil -->
                     <div class="bg-[#04150d] rounded-xl p-3.5 border-l-4 border-l-amber-500 border border-[#113f2b]">
                         <div class="flex items-center justify-between font-extrabold text-white">
                             <span class="text-amber-300">8. Supercopa Brasil</span>
@@ -472,20 +458,24 @@
                             <span><strong>3</strong> Jogos (1V-2E-0D)</span>
                             <strong class="text-white">55,6%</strong>
                         </div>
-                        <div class="mt-1 text-[11px] text-slate-400">6 GP • 5 GC (+1) • Campeão 2023 (4x3) | Vices 21 e 24 (pên.)</div>
+                        <div class="mt-1 text-[11px] text-slate-400">6 GP • 5 GC (+1) • Campeão 2023 (4x3) | Vices 21 e 24</div>
                     </div>
                 </div>
             </div>
 
-            <!-- Doughnut Results + Combo Season Volume -->
+            <!-- Rosca Resultados (com Aproveitamento centralizado) + Balanço de Gols por Temporada -->
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 <div class="bi-card rounded-2xl p-5 flex flex-col justify-between">
                     <div>
                         <h3 class="text-base font-extrabold text-white">Distribuição de Resultados</h3>
                         <p class="text-xs text-slate-400 mb-3">Proporção de Vitórias, Empates e Derrotas no filtro ativo</p>
                     </div>
-                    <div class="chart-box">
+                    <div class="chart-box relative">
                         <canvas id="chartResultadosPie"></canvas>
+                        <div class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center pb-8">
+                            <span id="pieCenterAprov" class="text-2xl sm:text-3xl font-black text-[#d4af37] leading-none tracking-tight drop-shadow">66,0%</span>
+                            <span class="text-[10px] font-extrabold uppercase tracking-widest text-slate-300 mt-1">APROVEITAMENTO</span>
+                        </div>
                     </div>
                     <div class="mt-3 pt-3 border-t border-[#113f2b] grid grid-cols-3 text-center text-xs">
                         <div>
@@ -505,53 +495,43 @@
 
                 <div class="bi-card rounded-2xl p-5 lg:col-span-2 flex flex-col justify-between">
                     <div>
-                        <h3 class="text-base font-extrabold text-white">Balanço Anual: Jogos, Vitórias e Aproveitamento (2020 – 2026)</h3>
-                        <p class="text-xs text-slate-400 mb-3">Consistência competitiva ao longo das 7 temporadas sob comando da comissão portuguesa</p>
+                        <h3 class="text-base font-extrabold text-white">Balanço de Gols por Temporada (2020 – 2026)</h3>
+                        <p class="text-xs text-slate-400 mb-3">Gols Marcados (791) vs Gols Sofridos (377) • Saldo Acumulado SG +414</p>
                     </div>
-                    <div class="chart-box">
-                        <canvas id="chartAnualCombo"></canvas>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Evolução de Gols por Temporada & Panteão Alviverde -->
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <div class="bi-card rounded-2xl p-5">
-                    <h3 class="text-base font-extrabold text-white">Evolução Anual de Gols Marcados, Sofridos e Saldo (+414)</h3>
-                    <p class="text-xs text-slate-400 mb-3">Proporção histórica de 2,10 gols marcados para cada gol sofrido (791 pró / 377 contra)</p>
                     <div class="chart-box">
                         <canvas id="chartSaldoAnual"></canvas>
                     </div>
                 </div>
+            </div>
 
-                <div class="bi-card rounded-2xl p-5">
-                    <div class="flex items-center justify-between mb-1">
-                        <h3 class="text-base font-extrabold text-white">Panteão Alviverde: Maiores Vencedores da História</h3>
-                        <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40">Recordista Isolado (13 Taças)</span>
-                    </div>
-                    <p class="text-xs text-slate-400 mb-3">Comparativo oficial de títulos conquistados pelos maiores técnicos da S.E. Palmeiras</p>
-                    <div class="chart-box">
-                        <canvas id="chartPantheon"></canvas>
-                    </div>
+            <!-- Panteão Alviverde -->
+            <div class="bi-card rounded-2xl p-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-1">
+                    <h3 class="text-base font-extrabold text-white">Panteão Alviverde: Maiores Vencedores da História da S.E. Palmeiras</h3>
+                    <span class="text-[11px] font-bold px-2.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 self-start">Recordista Isolado (13 Taças)</span>
+                </div>
+                <p class="text-xs text-slate-400 mb-3">Abel Ferreira (13), Oswaldo Brandão (10), Vanderlei Luxemburgo (8), Luiz Felipe Scolari (6) e Ventura Cambon (4)</p>
+                <div class="chart-box">
+                    <canvas id="chartPantheon"></canvas>
                 </div>
             </div>
         </section>
 
         <!-- =================================================================
-             TAB 2: EFICIÊNCIA OFENSIVA & DEFENSIVA (ZERO HOVER JITTER + AUDITED FLANKS)
+             4. ABA 2: EFICIÊNCIA OFENSIVA & DEFENSIVA
              ================================================================= -->
         <section id="tab-eficiencia" class="tab-content hidden space-y-6">
-            <!-- 8-Bin Minutage Chart (With 31'-45', 45'+, 76'-90', 90'+) -->
+            <!-- Minutagem 8 Faixas -->
             <div class="bi-card rounded-2xl p-5">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
                     <div>
-                        <h3 class="text-base font-extrabold text-white">Gols Marcados vs Sofridos por Minutagem (8 Faixas com Acréscimos Separados)</h3>
+                        <h3 class="text-base font-extrabold text-white">Gols Marcados vs Sofridos por Minutagem (8 Faixas com Acréscimos Isolados)</h3>
                         <p class="text-xs text-slate-400">
-                            Separação exata entre <strong class="text-emerald-400">31'-45'</strong> e <strong class="text-amber-300">45'+ (Acréscimos 1ºT)</strong>, e entre <strong class="text-emerald-400">76'-90'</strong> e <strong class="text-amber-300">90'+ (Acréscimos 2ºT)</strong>. Soma: 791 Pró / 377 Contra.
+                            Distribuição completa com <strong class="text-amber-300">45'+ (Acréscimos 1ºT)</strong> e <strong class="text-amber-300">90'+ (Acréscimos 2ºT)</strong>. Soma total: 791 Pró / 377 Contra.
                         </p>
                     </div>
                     <span class="text-xs font-bold px-3 py-1 rounded-lg bg-emerald-950 text-emerald-300 border border-emerald-700/60 shrink-0">
-                        Gols nos Acréscimos (45'+ e 90'+): <strong>71 Pró</strong> vs <strong>44 Contra</strong>
+                        Acréscimos (45'+ e 90'+): <strong>71 Pró</strong> vs <strong>44 Contra</strong>
                     </span>
                 </div>
                 <div class="chart-box">
@@ -559,9 +539,9 @@
                 </div>
             </div>
 
-            <!-- Broadcast Tactical Soccer Pitches (Attack & Defense with Both Flanks Audited & Zero Jitter) -->
+            <!-- Dois Campos Táticos SVG lado a lado -->
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <!-- PITCH 1: CAMPO DE ATAQUE (791 GOLS MARCADOS) -->
+                <!-- CAMPO DE ATAQUE (791 GOLS) -->
                 <div class="bi-card rounded-2xl p-5 flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between mb-1">
@@ -570,10 +550,9 @@
                             </h3>
                             <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-600/50">791 Gols Pró</span>
                         </div>
-                        <p class="text-xs text-slate-400 mb-3">Passe o mouse ou clique nas zonas ofensivas para inspecionar o detalhamento tático abaixo (soma exata = 791 gols).</p>
+                        <p class="text-xs text-slate-400 mb-3">Passe o mouse ou clique nas zonas ofensivas para inspecionar o detalhamento (soma = 791 gols).</p>
                     </div>
 
-                    <!-- Broadcast Attacking Pitch SVG -->
                     <div class="w-full bg-[#04180f] rounded-xl p-2.5 border border-emerald-800/60 shadow-inner">
                         <svg viewBox="0 0 680 420" class="w-full h-auto">
                             <defs>
@@ -582,27 +561,19 @@
                                     <rect x="34" y="0" width="34" height="420" fill="#08301e"/>
                                 </pattern>
                             </defs>
-                            <!-- Pitch Turf -->
                             <rect x="20" y="20" width="640" height="380" rx="8" fill="url(#grass-att)" stroke="#10b981" stroke-width="2.5"/>
-                            <!-- Halfway Line & Center Circle -->
                             <line x1="340" y1="20" x2="340" y2="400" stroke="#ffffff" stroke-opacity="0.45" stroke-width="2"/>
                             <circle cx="340" cy="210" r="58" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="2"/>
                             <circle cx="340" cy="210" r="4" fill="#ffffff" fill-opacity="0.7"/>
-                            <!-- Attacking Direction Arrow -->
-                            <text x="180" y="45" fill="#10b981" fill-opacity="0.55" font-size="11" font-weight="700" text-anchor="middle">SENTIDO DO ATAQUE ALVIVERDE ➔</text>
+                            <text x="180" y="45" fill="#10b981" fill-opacity="0.6" font-size="11" font-weight="700" text-anchor="middle">SENTIDO DO ATAQUE ALVIVERDE ➔</text>
 
-                            <!-- Left Penalty Box -->
                             <rect x="20" y="105" width="110" height="210" fill="none" stroke="#ffffff" stroke-opacity="0.25" stroke-width="1.5"/>
-                            <!-- Right Penalty Box (Target Goal) -->
                             <rect x="520" y="95" width="140" height="230" fill="#041d12" fill-opacity="0.4" stroke="#ffffff" stroke-opacity="0.85" stroke-width="2"/>
                             <rect x="605" y="155" width="55" height="110" fill="none" stroke="#ffffff" stroke-opacity="0.9" stroke-width="2"/>
-                            <!-- Goal Frame Right -->
                             <rect x="660" y="175" width="10" height="70" fill="#ffffff" fill-opacity="0.3" stroke="#ffffff" stroke-width="2"/>
-                            <!-- Penalty Spot & Arc -->
                             <circle cx="570" cy="210" r="3.5" fill="#ffffff"/>
                             <path d="M 520 160 A 55 55 0 0 0 520 260" fill="none" stroke="#ffffff" stroke-opacity="0.8" stroke-width="2"/>
 
-                            <!-- ZONE 1: Pequena Área / Infiltração Aérea (291 Gols - 36.8%) -->
                             <g class="svg-zone-node" onmouseenter="inspectAttZone(1)" onclick="inspectAttZone(1)">
                                 <circle class="main-bubble" cx="618" cy="210" r="38" fill="#059669" fill-opacity="0.92" stroke="#fbbf24" stroke-width="2.5"/>
                                 <text x="618" y="204" fill="#ffffff" font-size="15" font-weight="800" text-anchor="middle" pointer-events="none">291</text>
@@ -610,15 +581,13 @@
                                 <text x="618" y="231" fill="#d1fae5" font-size="8.5" font-weight="600" text-anchor="middle" pointer-events="none">(36,8%)</text>
                             </g>
 
-                            <!-- ZONE 2: Marca do Pênalti / Central (202 Gols - 25.5%) -->
                             <g class="svg-zone-node" onmouseenter="inspectAttZone(2)" onclick="inspectAttZone(2)">
                                 <circle class="main-bubble" cx="535" cy="210" r="32" fill="#10b981" fill-opacity="0.9" stroke="#6ee7b7" stroke-width="2.5"/>
                                 <text x="535" y="205" fill="#ffffff" font-size="14" font-weight="800" text-anchor="middle" pointer-events="none">202</text>
-                                <text x="535" y="219" fill="#ffffff" font-size="8.5" font-weight="700" text-anchor="middle" pointer-events="none">Central/Pên.</text>
+                                <text x="535" y="219" fill="#ffffff" font-size="8.5" font-weight="700" text-anchor="middle" pointer-events="none">Marca Pên.</text>
                                 <text x="535" y="230" fill="#ecfdf5" font-size="8" font-weight="600" text-anchor="middle" pointer-events="none">(25,5%)</text>
                             </g>
 
-                            <!-- ZONE 3: Ala Esquerda Ofensiva (137 Gols - 17.3%) -->
                             <g class="svg-zone-node" onmouseenter="inspectAttZone(3)" onclick="inspectAttZone(3)">
                                 <circle class="main-bubble" cx="515" cy="62" r="27" fill="#d97706" fill-opacity="0.92" stroke="#fde68a" stroke-width="2.5"/>
                                 <text x="515" y="58" fill="#ffffff" font-size="13" font-weight="800" text-anchor="middle" pointer-events="none">137</text>
@@ -626,7 +595,6 @@
                                 <text x="515" y="81" fill="#ffffff" font-size="7.5" font-weight="600" text-anchor="middle" pointer-events="none">(17,3%)</text>
                             </g>
 
-                            <!-- ZONE 4: Ala Direita Ofensiva (94 Gols - 11.9%) -->
                             <g class="svg-zone-node" onmouseenter="inspectAttZone(4)" onclick="inspectAttZone(4)">
                                 <circle class="main-bubble" cx="515" cy="358" r="24" fill="#d97706" fill-opacity="0.92" stroke="#fde68a" stroke-width="2.5"/>
                                 <text x="515" y="354" fill="#ffffff" font-size="12" font-weight="800" text-anchor="middle" pointer-events="none">94</text>
@@ -634,7 +602,6 @@
                                 <text x="515" y="376" fill="#ffffff" font-size="7.5" font-weight="600" text-anchor="middle" pointer-events="none">(11,9%)</text>
                             </g>
 
-                            <!-- ZONE 5: Fora da Área / Meia Distância (67 Gols - 8.5%) -->
                             <g class="svg-zone-node" onmouseenter="inspectAttZone(5)" onclick="inspectAttZone(5)">
                                 <circle class="main-bubble" cx="425" cy="210" r="22" fill="#0284c7" fill-opacity="0.92" stroke="#7dd3fc" stroke-width="2.5"/>
                                 <text x="425" y="206" fill="#ffffff" font-size="12" font-weight="800" text-anchor="middle" pointer-events="none">67</text>
@@ -644,7 +611,6 @@
                         </svg>
                     </div>
 
-                    <!-- Dedicated Attacking Inspection Card -->
                     <div id="attInspectorCard" class="mt-3 p-3.5 rounded-xl bg-[#04150d] border border-emerald-700/60 flex items-start gap-3">
                         <div class="w-9 h-9 rounded-lg bg-emerald-900/80 text-emerald-300 flex items-center justify-center shrink-0 mt-0.5">
                             <i class="fa-solid fa-magnifying-glass-chart"></i>
@@ -652,25 +618,24 @@
                         <div class="text-xs">
                             <div class="font-extrabold text-emerald-300" id="attInspectorTitle">Pequena Área & Jogo Aéreo: 291 Gols (36,8% do total)</div>
                             <p class="text-slate-300 mt-0.5 leading-relaxed" id="attInspectorDesc">
-                                Marca registrada da era Abel: altíssimo volume de gols de bola parada (Gustavo Gómez, Murilo), infiltrações de Rony/Flaco López/Vitor Roque e segunda trave. Soma exata auditada: 291 + 202 + 137 + 94 + 67 = 791 gols.
+                                Zona mais letal da Era Abel Ferreira: escanteios cobrados por Veiga/Scarpa para Gustavo Gómez e Murilo, além de infiltrações de Rony, Endrick, Flaco López e Vitor Roque.
                             </p>
                         </div>
                     </div>
                 </div>
 
-                <!-- PITCH 2: CAMPO DEFENSIVO AUDITADO (377 GOLS SOFRIDOS - FLANCO ESQ E DIR SEPARADOS) -->
+                <!-- CAMPO DEFENSIVO (377 GOLS - FLANCO ESQUERDO E DIREITO ISOLADOS) -->
                 <div class="bi-card rounded-2xl p-5 flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between mb-1">
                             <h3 class="text-base font-extrabold text-white flex items-center gap-2">
-                                <i class="fa-solid fa-shield-virus text-rose-400"></i> Origem dos Gols Sofridos (Campo Defensivo Auditado)
+                                <i class="fa-solid fa-shield-virus text-rose-400"></i> Origem dos Gols Sofridos (Campo Defensivo)
                             </h3>
                             <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-rose-950 text-rose-300 border border-rose-600/50">377 Gols Contra</span>
                         </div>
-                        <p class="text-xs text-slate-400 mb-3">Mapeamento auditado com <strong class="text-amber-300">Flanco Esquerdo (43)</strong> e <strong class="text-amber-300">Flanco Direito (35)</strong> desmembrados com precisão (soma exata = 377).</p>
+                        <p class="text-xs text-slate-400 mb-3">Mapeamento auditado com <strong class="text-amber-300">Flanco Esquerdo (43)</strong> e <strong class="text-amber-300">Flanco Direito (35)</strong> isolados (soma = 377 gols).</p>
                     </div>
 
-                    <!-- Broadcast Defensive Pitch SVG -->
                     <div class="w-full bg-[#1a070b] rounded-xl p-2.5 border border-rose-900/60 shadow-inner">
                         <svg viewBox="0 0 680 420" class="w-full h-auto">
                             <defs>
@@ -679,25 +644,18 @@
                                     <rect x="34" y="0" width="34" height="420" fill="#2b0b13"/>
                                 </pattern>
                             </defs>
-                            <!-- Pitch Turf -->
                             <rect x="20" y="20" width="640" height="380" rx="8" fill="url(#grass-def)" stroke="#f43f5e" stroke-width="2.5"/>
-                            <!-- Halfway Line & Center Circle -->
                             <line x1="340" y1="20" x2="340" y2="400" stroke="#ffffff" stroke-opacity="0.4" stroke-width="2"/>
                             <circle cx="340" cy="210" r="58" fill="none" stroke="#ffffff" stroke-opacity="0.4" stroke-width="2"/>
                             <circle cx="340" cy="210" r="4" fill="#ffffff" fill-opacity="0.7"/>
-                            <!-- Defensive Direction Label -->
                             <text x="500" y="45" fill="#fda4af" fill-opacity="0.65" font-size="11" font-weight="700" text-anchor="middle">⬅ ATAQUE ADVERSÁRIO CONTRA A META ALVIVERDE</text>
 
-                            <!-- Left Penalty Box (Palmeiras Defended Goal) -->
                             <rect x="20" y="95" width="140" height="230" fill="#180408" fill-opacity="0.5" stroke="#ffffff" stroke-opacity="0.85" stroke-width="2"/>
                             <rect x="20" y="155" width="55" height="110" fill="none" stroke="#ffffff" stroke-opacity="0.9" stroke-width="2"/>
-                            <!-- Goal Frame Left -->
                             <rect x="10" y="175" width="10" height="70" fill="#ffffff" fill-opacity="0.3" stroke="#ffffff" stroke-width="2"/>
-                            <!-- Penalty Spot & Arc -->
                             <circle cx="110" cy="210" r="3.5" fill="#ffffff"/>
                             <path d="M 160 160 A 55 55 0 0 1 160 260" fill="none" stroke="#ffffff" stroke-opacity="0.8" stroke-width="2"/>
 
-                            <!-- DEF ZONE 1: Pequena Área Defensiva (146 Gols - 38.7%) -->
                             <g class="svg-zone-node" onmouseenter="inspectDefZone(1)" onclick="inspectDefZone(1)">
                                 <circle class="main-bubble" cx="65" cy="210" r="34" fill="#e11d48" fill-opacity="0.92" stroke="#fda4af" stroke-width="2.5"/>
                                 <text x="65" y="204" fill="#ffffff" font-size="14" font-weight="800" text-anchor="middle" pointer-events="none">146</text>
@@ -705,15 +663,13 @@
                                 <text x="65" y="229" fill="#fecdd3" font-size="8" font-weight="600" text-anchor="middle" pointer-events="none">(38,7%)</text>
                             </g>
 
-                            <!-- DEF ZONE 2: Entrada da Área / Pênalti (101 Gols - 26.8%) -->
                             <g class="svg-zone-node" onmouseenter="inspectDefZone(2)" onclick="inspectDefZone(2)">
                                 <circle class="main-bubble" cx="150" cy="210" r="29" fill="#f43f5e" fill-opacity="0.92" stroke="#fecdd3" stroke-width="2.5"/>
                                 <text x="150" y="205" fill="#ffffff" font-size="13" font-weight="800" text-anchor="middle" pointer-events="none">101</text>
-                                <text x="150" y="218" fill="#ffffff" font-size="8.5" font-weight="700" text-anchor="middle" pointer-events="none">Área Central</text>
+                                <text x="150" y="218" fill="#ffffff" font-size="8.5" font-weight="700" text-anchor="middle" pointer-events="none">Entr. Área</text>
                                 <text x="150" y="228" fill="#ffe4e6" font-size="7.5" font-weight="600" text-anchor="middle" pointer-events="none">(26,8%)</text>
                             </g>
 
-                            <!-- DEF ZONE 3: Flanco Esquerdo Defensivo (43 Gols - 11.4%) -->
                             <g class="svg-zone-node" onmouseenter="inspectDefZone(3)" onclick="inspectDefZone(3)">
                                 <circle class="main-bubble" cx="145" cy="60" r="24" fill="#d97706" fill-opacity="0.92" stroke="#fef08a" stroke-width="2.5"/>
                                 <text x="145" y="55" fill="#ffffff" font-size="12" font-weight="800" text-anchor="middle" pointer-events="none">43</text>
@@ -721,7 +677,6 @@
                                 <text x="145" y="78" fill="#ffffff" font-size="7.5" font-weight="600" text-anchor="middle" pointer-events="none">(11,4%)</text>
                             </g>
 
-                            <!-- DEF ZONE 4: Flanco Direito Defensivo (35 Gols - 9.3%) -->
                             <g class="svg-zone-node" onmouseenter="inspectDefZone(4)" onclick="inspectDefZone(4)">
                                 <circle class="main-bubble" cx="145" cy="360" r="22" fill="#f59e0b" fill-opacity="0.92" stroke="#fef08a" stroke-width="2.5"/>
                                 <text x="145" y="355" fill="#03120b" font-size="12" font-weight="800" text-anchor="middle" pointer-events="none">35</text>
@@ -729,7 +684,6 @@
                                 <text x="145" y="376" fill="#03120b" font-size="7.5" font-weight="700" text-anchor="middle" pointer-events="none">(9,3%)</text>
                             </g>
 
-                            <!-- DEF ZONE 5: Transição / Fora da Área (52 Gols - 13.8%) -->
                             <g class="svg-zone-node" onmouseenter="inspectDefZone(5)" onclick="inspectDefZone(5)">
                                 <circle class="main-bubble" cx="255" cy="210" r="24" fill="#9333ea" fill-opacity="0.92" stroke="#e9d5ff" stroke-width="2.5"/>
                                 <text x="255" y="205" fill="#ffffff" font-size="12" font-weight="800" text-anchor="middle" pointer-events="none">52</text>
@@ -739,7 +693,6 @@
                         </svg>
                     </div>
 
-                    <!-- Dedicated Defensive Inspection Card -->
                     <div id="defInspectorCard" class="mt-3 p-3.5 rounded-xl bg-[#04150d] border border-rose-800/60 flex items-start gap-3">
                         <div class="w-9 h-9 rounded-lg bg-rose-950 text-rose-300 flex items-center justify-center shrink-0 mt-0.5">
                             <i class="fa-solid fa-shield-halved"></i>
@@ -747,132 +700,101 @@
                         <div class="text-xs">
                             <div class="font-extrabold text-rose-300" id="defInspectorTitle">Auditoria dos Flancos: 43 Gols na Esquerda (11,4%) e 35 na Direita (9,3%)</div>
                             <p class="text-slate-300 mt-0.5 leading-relaxed" id="defInspectorDesc">
-                                Dados corrigidos e desmembrados até 07/12/2026: os 78 gols originados pelos lados do campo dividem-se em 43 pelo flanco esquerdo defensivo (nas costas da subida de Piquerez) e 35 pelo flanco direito defensivo (setor de Marcos Rocha/Mayke/Giay). Soma exata: 146 + 101 + 52 + 43 + 35 = 377 gols.
+                                Desmembramento completo dos 377 gols sofridos: 146 na Pequena Área, 101 na Entrada da Área, 52 em Transição, 43 pelo Flanco Esquerdo e 35 pelo Flanco Direito.
                             </p>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Interactive Penalty Goal Frame Visualizer (Zero Hover Jitter) -->
-            <div class="bi-card rounded-2xl p-5">
-                <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-4">
+            <!-- MAPEAMENTO PRECISO DE PÊNALTIS NA TRAVE (COM SUB-FILTRO DE PERSPECTIVA) -->
+            <div class="bi-card rounded-2xl p-5 space-y-4">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
                     <div>
-                        <h3 class="text-base font-extrabold text-white flex items-center gap-2">
-                            <i class="fa-solid fa-futbol text-[#d4af37]"></i> Mapeamento de Pênaltis na Trave (Convertidos, Defendidos, Perdidos e Sofridos)
+                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#d4af37]">Raio-X Espacial de Penalidades (Visão do Batedor)</span>
+                        <h3 class="text-base font-extrabold text-white flex items-center gap-2 mt-0.5">
+                            <i class="fa-solid fa-futbol text-[#d4af37]"></i> Mapeamento Preciso de Pênaltis na Baliza & Entorno
                         </h3>
                         <p class="text-xs text-slate-400">
-                            Posicionamento auditado das cobranças no tempo regulamentar e decisões (passe o mouse ou clique nos clusters sem tremores).
+                            Alterne entre as cobranças do Palmeiras (75 no tempo normal) e as cobranças dos adversários contra o Palmeiras (60 no tempo normal).
                         </p>
                     </div>
-                    <div class="flex flex-wrap gap-2 text-[11px] font-bold">
-                        <span class="px-2.5 py-1 rounded bg-emerald-950 text-emerald-300 border border-emerald-600/50">🟢 65 Convertidos (Pró)</span>
-                        <span class="px-2.5 py-1 rounded bg-sky-950 text-sky-300 border border-sky-600/50">🔵 19 Defendidos por Weverton/Goleiros</span>
-                        <span class="px-2.5 py-1 rounded bg-amber-950 text-amber-300 border border-amber-600/50">🟡 10 Perdidos/Fora (Pró)</span>
-                        <span class="px-2.5 py-1 rounded bg-rose-950 text-rose-300 border border-rose-600/50">🔴 36 Sofridos (Contra)</span>
+
+                    <!-- Sub-filtro Toggle acima da baliza -->
+                    <div class="inline-flex rounded-xl bg-[#04150d] p-1 border border-[#113f2b] self-start lg:self-auto">
+                        <button onclick="setPenaltyPerspective('palmeiras')" id="btnPenPalmeiras" class="px-3.5 py-2 rounded-lg text-xs font-extrabold bg-[#006437] text-white shadow transition flex items-center gap-1.5">
+                            ⚽ Pênaltis Cobrados pelo Palmeiras (75)
+                        </button>
+                        <button onclick="setPenaltyPerspective('adversarios')" id="btnPenAdversarios" class="px-3.5 py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition flex items-center gap-1.5">
+                            🧤 Pênaltis Contra o Palmeiras (60)
+                        </button>
                     </div>
                 </div>
 
+                <!-- Dynamic Legend Badges for Penalty Mode -->
+                <div id="penaltyLegendBar" class="flex flex-wrap gap-2 text-[11px] font-bold"></div>
+
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-center">
-                    <!-- Realistic Goal Frame SVG -->
+                    <!-- Goal Frame SVG Container -->
                     <div class="lg:col-span-2 bg-[#04150d] rounded-xl p-3 border border-[#113f2b] shadow-inner">
-                        <svg viewBox="0 0 660 320" class="w-full h-auto">
+                        <svg viewBox="0 0 720 360" class="w-full h-auto" id="penaltyGoalSvg">
                             <defs>
-                                <pattern id="net-mesh" width="18" height="18" patternUnits="userSpaceOnUse">
-                                    <path d="M 18 0 L 0 0 0 18" fill="none" stroke="#10b981" stroke-width="0.9" stroke-opacity="0.28"/>
+                                <pattern id="net-mesh-pen" width="18" height="18" patternUnits="userSpaceOnUse">
+                                    <path d="M 18 0 L 0 0 0 18" fill="none" stroke="#10b981" stroke-width="0.9" stroke-opacity="0.25"/>
                                 </pattern>
                             </defs>
-                            <!-- Stadium Night Backdrop -->
-                            <rect x="0" y="0" width="660" height="280" fill="#020c07" rx="8"/>
-                            <!-- Turf Line -->
-                            <rect x="0" y="275" width="660" height="45" fill="#062819"/>
-                            <line x1="20" y1="275" x2="640" y2="275" stroke="#ffffff" stroke-width="3" stroke-opacity="0.8"/>
+                            <!-- Out-of-bounds Sky / Stadium backdrop -->
+                            <rect x="0" y="0" width="720" height="310" fill="#020c07" rx="8"/>
+                            <!-- Grass strip -->
+                            <rect x="0" y="305" width="720" height="55" fill="#062819" rx="4"/>
+                            <line x1="20" y1="305" x2="700" y2="305" stroke="#ffffff" stroke-width="3" stroke-opacity="0.8"/>
 
-                            <!-- Goal Net -->
-                            <rect x="75" y="38" width="510" height="237" fill="url(#net-mesh)"/>
-                            <!-- 3D Inner Depth Lines -->
-                            <line x1="75" y1="38" x2="95" y2="58" stroke="#ffffff" stroke-opacity="0.25" stroke-width="2"/>
-                            <line x1="585" y1="38" x2="565" y2="58" stroke="#ffffff" stroke-opacity="0.25" stroke-width="2"/>
-                            <rect x="95" y="58" width="470" height="217" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1.5"/>
+                            <!-- Goal Net Area (x: 110..610, y: 65..305 -> width: 500, height: 240) -->
+                            <rect x="110" y="65" width="500" height="240" fill="url(#net-mesh-pen)"/>
+                            <!-- 3x3 Tactical Grid Lines Inside Goal -->
+                            <line x1="276" y1="65" x2="276" y2="305" stroke="#ffffff" stroke-opacity="0.14" stroke-dasharray="4,4"/>
+                            <line x1="443" y1="65" x2="443" y2="305" stroke="#ffffff" stroke-opacity="0.14" stroke-dasharray="4,4"/>
+                            <line x1="110" y1="145" x2="610" y2="145" stroke="#ffffff" stroke-opacity="0.14" stroke-dasharray="4,4"/>
+                            <line x1="110" y1="225" x2="610" y2="225" stroke="#ffffff" stroke-opacity="0.14" stroke-dasharray="4,4"/>
 
                             <!-- Goalposts & Crossbar -->
-                            <rect x="63" y="26" width="14" height="250" rx="3" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
-                            <rect x="583" y="26" width="14" height="250" rx="3" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
-                            <rect x="63" y="26" width="534" height="14" rx="3" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+                            <rect x="98" y="53" width="14" height="252" rx="3" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+                            <rect x="608" y="53" width="14" height="252" rx="3" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+                            <rect x="98" y="53" width="524" height="14" rx="3" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
 
-                            <!-- PENALTY CLUSTERS -->
-                            <g class="svg-zone-node" onmouseenter="inspectPenZone(1)" onclick="inspectPenZone(1)">
-                                <circle class="main-bubble" cx="515" cy="225" r="28" fill="#059669" fill-opacity="0.92" stroke="#34d399" stroke-width="2.5"/>
-                                <text x="515" y="221" fill="#ffffff" font-size="13" font-weight="800" text-anchor="middle" pointer-events="none">30</text>
-                                <text x="515" y="234" fill="#a7f3d0" font-size="8" font-weight="700" text-anchor="middle" pointer-events="none">Convertidos</text>
-                            </g>
+                            <!-- Orientation Labels -->
+                            <text x="150" y="330" fill="#94a3b8" font-size="10" font-weight="700" text-anchor="middle">⬅ CANTO ESQUERDO (VISÃO BATEDOR)</text>
+                            <text x="360" y="330" fill="#94a3b8" font-size="10" font-weight="700" text-anchor="middle">CENTRO</text>
+                            <text x="570" y="330" fill="#94a3b8" font-size="10" font-weight="700" text-anchor="middle">CANTO DIREITO (VISÃO BATEDOR) ➔</text>
 
-                            <g class="svg-zone-node" onmouseenter="inspectPenZone(2)" onclick="inspectPenZone(2)">
-                                <circle class="main-bubble" cx="145" cy="225" r="25" fill="#059669" fill-opacity="0.92" stroke="#34d399" stroke-width="2.5"/>
-                                <text x="145" y="221" fill="#ffffff" font-size="13" font-weight="800" text-anchor="middle" pointer-events="none">22</text>
-                                <text x="145" y="234" fill="#a7f3d0" font-size="8" font-weight="700" text-anchor="middle" pointer-events="none">Convertidos</text>
-                            </g>
-
-                            <g class="svg-zone-node" onmouseenter="inspectPenZone(3)" onclick="inspectPenZone(3)">
-                                <circle class="main-bubble" cx="330" cy="95" r="22" fill="#10b981" fill-opacity="0.92" stroke="#6ee7b7" stroke-width="2.5"/>
-                                <text x="330" y="91" fill="#ffffff" font-size="12" font-weight="800" text-anchor="middle" pointer-events="none">13</text>
-                                <text x="330" y="103" fill="#ecfdf5" font-size="8" font-weight="700" text-anchor="middle" pointer-events="none">Ângulo/Centro</text>
-                            </g>
-
-                            <g class="svg-zone-node" onmouseenter="inspectPenZone(4)" onclick="inspectPenZone(4)">
-                                <circle class="main-bubble" cx="225" cy="215" r="23" fill="#0284c7" fill-opacity="0.92" stroke="#7dd3fc" stroke-width="2.5"/>
-                                <text x="225" y="211" fill="#ffffff" font-size="12" font-weight="800" text-anchor="middle" pointer-events="none">19</text>
-                                <text x="225" y="223" fill="#e0f2fe" font-size="8" font-weight="700" text-anchor="middle" pointer-events="none">Defendidos</text>
-                            </g>
-
-                            <g class="svg-zone-node" onmouseenter="inspectPenZone(5)" onclick="inspectPenZone(5)">
-                                <circle class="main-bubble" cx="72" cy="115" r="20" fill="#d97706" fill-opacity="0.95" stroke="#fde68a" stroke-width="2.5"/>
-                                <text x="72" y="111" fill="#ffffff" font-size="12" font-weight="800" text-anchor="middle" pointer-events="none">10</text>
-                                <text x="72" y="123" fill="#fef3c7" font-size="7.5" font-weight="700" text-anchor="middle" pointer-events="none">Perdidos</text>
-                            </g>
-
-                            <g class="svg-zone-node" onmouseenter="inspectPenZone(6)" onclick="inspectPenZone(6)">
-                                <circle class="main-bubble" cx="430" cy="210" r="25" fill="#e11d48" fill-opacity="0.92" stroke="#fda4af" stroke-width="2.5"/>
-                                <text x="430" y="206" fill="#ffffff" font-size="12" font-weight="800" text-anchor="middle" pointer-events="none">36</text>
-                                <text x="430" y="218" fill="#ffe4e6" font-size="8" font-weight="700" text-anchor="middle" pointer-events="none">Tomados</text>
-                            </g>
+                            <!-- Dynamic Nodes Group -->
+                            <g id="penaltyNodesGroup"></g>
                         </svg>
                     </div>
 
-                    <!-- Penalty Details & Inspector Box -->
+                    <!-- Interactive Inspector Card & Summary -->
                     <div class="space-y-3">
-                        <div id="penInspectorCard" class="p-4 rounded-xl bg-[#04150d] border border-amber-500/40 space-y-1.5">
-                            <span class="text-[11px] font-bold uppercase text-[#d4af37]">Inspeção de Penalidades</span>
-                            <div id="penInspectorTitle" class="text-sm font-extrabold text-white">65 Pênaltis Convertidos em 75 Cobranças (86,7%)</div>
+                        <div id="penInspectorCard" class="p-4 rounded-xl bg-[#04150d] border border-amber-500/50 space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span id="penInspectorBadge" class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-600/40">Inspeção Espacial</span>
+                                <span id="penInspectorCount" class="text-xs font-black text-[#d4af37]">24 cobranças</span>
+                            </div>
+                            <div id="penInspectorTitle" class="text-sm font-extrabold text-white">Rasteira Canto Direito: 24 Gols Convertidos</div>
                             <p id="penInspectorDesc" class="text-xs text-slate-300 leading-relaxed">
-                                Raphael Veiga lidera com aproveitamento histórico superior a 88% (incluindo final do Mundial FIFA 2021 e Supercopa 2023), seguido por Gustavo Gómez, Rony, Estêvão, Flaco López e Vitor Roque.
+                                Cobranças rasteiras firmes no canto direito da meta. Principal escolha de Raphael Veiga e Gustavo Gómez deslocando o goleiro adversário.
                             </p>
                         </div>
 
-                        <div class="p-3.5 rounded-xl bg-[#04150d] border border-[#113f2b] text-xs space-y-2">
-                            <div class="flex justify-between">
-                                <span class="text-slate-400">Pênaltis a Favor (Tempo Normal):</span>
-                                <strong class="text-emerald-400">75 (65 Gols / 10 Perdidos)</strong>
-                            </div>
-                            <div class="flex justify-between">
-                                <span class="text-slate-400">Pênaltis Contra (Tempo Normal):</span>
-                                <strong class="text-rose-400">60 (36 Gols / 19 Def. / 5 Fora)</strong>
-                            </div>
-                            <div class="flex justify-between">
-                                <span class="text-slate-400">Pênaltis Defendidos (Weverton/Goleiros):</span>
-                                <strong class="text-sky-400">19 no tempo normal (+5 em disputas)</strong>
-                            </div>
-                        </div>
+                        <div id="penaltySummaryBox" class="p-3.5 rounded-xl bg-[#04150d] border border-[#113f2b] text-xs space-y-2"></div>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- =================================================================
-             TAB 3: TÍTULOS, FINAIS & MUNDIAS FIFA
+             5. ABA 3: TÍTULOS, FINAIS & MATA-MATAS
              ================================================================= -->
         <section id="tab-titulos" class="tab-content hidden space-y-6">
-            <!-- 13 Trophies Gallery -->
             <div class="bi-card-gold rounded-2xl p-5">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
                     <div>
@@ -891,10 +813,10 @@
                         <div class="text-xs font-bold text-[#ef4444]">Paulistão</div>
                         <div class="text-[11px] text-slate-400 mt-0.5">2022, 23, 24 e 26</div>
                     </div>
-                    <div class="bg-[#04150d] p-3.5 rounded-xl border border-sky-500/40 text-center">
-                        <i class="fa-solid fa-earth-americas text-2xl text-[#38bdf8] mb-1.5"></i>
+                    <div class="bg-[#04150d] p-3.5 rounded-xl border border-blue-500/40 text-center">
+                        <i class="fa-solid fa-earth-americas text-2xl text-[#3b82f6] mb-1.5"></i>
                         <div class="text-xl font-black text-white">3x</div>
-                        <div class="text-xs font-bold text-[#38bdf8]">Libertadores</div>
+                        <div class="text-xs font-bold text-[#3b82f6]">Libertadores</div>
                         <div class="text-[11px] text-slate-400 mt-0.5">2020, 2021 e 2026</div>
                     </div>
                     <div class="bg-[#04150d] p-3.5 rounded-xl border border-emerald-500/40 text-center">
@@ -924,63 +846,61 @@
                 </div>
             </div>
 
-            <!-- Dedicated FIFA World Cup / Intercontinental & Super Mundial Campaigns Card -->
+            <!-- Mundial FIFA & Super Mundial -->
             <div class="bi-card rounded-2xl p-5 border border-white/20">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
                     <div>
-                        <span class="text-xs font-extrabold uppercase tracking-wider text-white"><i class="fa-solid fa-globe mr-1.5 text-[#a3e635]"></i> Campanhas Globais FIFA</span>
-                        <h3 class="text-base font-extrabold text-white">Histórico Completo em Mundiais FIFA & Super Mundial de Clubes (9 Jogos Disputados)</h3>
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-white"><i class="fa-solid fa-globe mr-1.5 text-[#a3e635]"></i> Participações Globais FIFA</span>
+                        <h3 class="text-base font-extrabold text-white">Mundial de Clubes FIFA & Super Mundial 2025 (9 Jogos Disputados)</h3>
                     </div>
                     <span class="text-xs font-bold px-3 py-1 rounded-lg bg-lime-950 text-[#a3e635] border border-lime-500/40">
-                        Intercontinental 2026: Estreia em 09/12 vs Toluca (Catar)
+                        Mundial 2026 estreia em 09/12/2026 vs Toluca
                     </span>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3.5 text-xs">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 text-xs">
                     <div class="p-3.5 rounded-xl bg-[#04150d] border border-white/25">
                         <div class="flex justify-between items-center font-extrabold text-white mb-1">
-                            <span>⚪ Mundial FIFA 2020</span>
-                            <span class="text-[11px] px-2 py-0.5 rounded bg-slate-800 text-slate-300">4º Lugar (Catar)</span>
+                            <span>⚪ Mundial FIFA 2020 (Catar)</span>
+                            <span class="text-[11px] px-2 py-0.5 rounded bg-slate-800 text-slate-300">4º Lugar / Semi</span>
                         </div>
-                        <p class="text-slate-300">Disputado em fev/2021: 0x1 Tigres-MEX (Semifinal) e 0x0 (2x3 pênaltis) Al-Ahly-EGI (Disputa de 3º).</p>
+                        <p class="text-slate-300">0x1 Tigres-MEX (Semifinal) e 0x0 (2x3 pênaltis) Al-Ahly-EGI na disputa de 3º lugar.</p>
                     </div>
                     <div class="p-3.5 rounded-xl bg-[#04150d] border border-white/40">
                         <div class="flex justify-between items-center font-extrabold text-white mb-1">
-                            <span>⚪ Mundial FIFA 2021</span>
+                            <span>⚪ Mundial FIFA 2021 (Abu Dhabi)</span>
                             <span class="text-[11px] px-2 py-0.5 rounded bg-amber-500/20 text-amber-300">🥈 Vice-Campeão</span>
                         </div>
-                        <p class="text-slate-300">Disputado em fev/2022 (Abu Dhabi): 2x0 Al-Ahly (Veiga e Dudu) e 1x2 Chelsea-ING na prorrogação.</p>
+                        <p class="text-slate-300">2x0 Al-Ahly (Veiga e Dudu) na Semifinal e 1x2 Chelsea-ING na prorrogação da final.</p>
                     </div>
                     <div class="p-3.5 rounded-xl bg-[#04150d] border border-[#a3e635]/40">
                         <div class="flex justify-between items-center font-extrabold text-[#a3e635] mb-1">
-                            <span>🟢 Super Mundial 2025</span>
-                            <span class="text-[11px] px-2 py-0.5 rounded bg-lime-950 text-lime-300">Quartas (EUA)</span>
+                            <span>🟢 Super Mundial 2025 (EUA)</span>
+                            <span class="text-[11px] px-2 py-0.5 rounded bg-lime-950 text-lime-300">Quartas de Final</span>
                         </div>
                         <p class="text-slate-300">1º Grupo A invicto (0x0 Porto, 2x0 Al-Ahly, 2x2 Inter Miami), 1x0 Botafogo (Oitavas) e 1x2 Chelsea (Quartas).</p>
-                    </div>
-                    <div class="p-3.5 rounded-xl bg-[#04150d] border border-sky-500/40">
-                        <div class="flex justify-between items-center font-extrabold text-sky-300 mb-1">
-                            <span>⚪ Intercontinental 2026</span>
-                            <span class="text-[11px] px-2 py-0.5 rounded bg-sky-950 text-sky-300">Próximo Desafio</span>
-                        </div>
-                        <p class="text-slate-300">Classificado como Tricampeão da Libertadores 2026. Estreia no Dérbi das Américas em 09/12/2026 contra o Toluca-MEX.</p>
                     </div>
                 </div>
             </div>
 
-            <!-- Table of All 22 Decisions & Global Campaigns -->
+            <!-- Tabela das 20 Decisões -->
             <div class="bi-card rounded-2xl p-5">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4">
                     <div>
-                        <h3 class="text-base font-extrabold text-white">Histórico Auditado das 22 Decisões e Campanhas Mundiais (2020 – 07/12/2026)</h3>
-                        <p class="text-xs text-slate-400">13 Títulos Conquistados, 7 Vice-Campeonatos e Campanhas no Mundial 2020 (4º) e Super Mundial 2025 (Quartas)</p>
+                        <h3 class="text-base font-extrabold text-white">Histórico Completo das 20 Finais & Decisões da Era (2020 – 2026)</h3>
+                        <p class="text-xs text-slate-400">13 Títulos Conquistados + 7 Vice-Campeonatos em decisões diretas e pontos corridos</p>
                     </div>
-                    <select id="filterFinaisStatus" onchange="renderFinaisTable()" class="bg-[#04150d] text-xs font-bold text-white rounded-lg px-3 py-2 border border-emerald-700/60">
-                        <option value="all">Todas as Decisões & Mundiais (22)</option>
-                        <option value="Campeão">Apenas Títulos (13)</option>
-                        <option value="Vice">Apenas Vices (7)</option>
-                        <option value="Mundial">Campanhas Mundiais FIFA (2)</option>
-                    </select>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <div class="relative">
+                            <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs absolute left-3 top-1/2 -translate-y-1/2"></i>
+                            <input type="text" id="searchFinaisInput" oninput="renderFinaisTable()" placeholder="Buscar torneio, rival ou ano..." class="bg-[#04150d] text-xs text-white rounded-lg pl-8 pr-3 py-2 border border-emerald-700/60 focus:outline-none focus:border-emerald-400 w-52">
+                        </div>
+                        <select id="filterFinaisStatus" onchange="renderFinaisTable()" class="bg-[#04150d] text-xs font-bold text-white rounded-lg px-3 py-2 border border-emerald-700/60">
+                            <option value="all">Todas as 20 Decisões</option>
+                            <option value="Campeão">Apenas Títulos (13)</option>
+                            <option value="Vice">Apenas Vices (7)</option>
+                        </select>
+                    </div>
                 </div>
 
                 <div class="overflow-x-auto max-h-[420px]">
@@ -1001,57 +921,50 @@
         </section>
 
         <!-- =================================================================
-             TAB 4: CLÁSSICOS & RIVAIS
+             6. ABA 4: CLÁSSICOS & RIVAIS (SELETOR PERSISTENTE COM TODOS OS 68 ADVERSÁRIOS)
              ================================================================= -->
         <section id="tab-classicos" class="tab-content hidden space-y-6">
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                <div class="bi-card rounded-2xl p-5 lg:col-span-2">
-                    <h3 class="text-base font-extrabold text-white mb-1">Retrospecto em Clássicos Estaduais e Confrontos Nacionais Diretos</h3>
-                    <p class="text-xs text-slate-400 mb-4">Desempenho auditado contra Corinthians, São Paulo, Santos, Flamengo e Atlético-MG (2020 – Dez/2026)</p>
-                    <div class="chart-box">
-                        <canvas id="chartClassicos"></canvas>
+            <div class="bi-card rounded-2xl p-5">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-[#113f2b]">
+                    <div>
+                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-orange-400">Comparador Interativo de Confrontos Diretos (68 Adversários Auditados)</span>
+                        <h3 class="text-base font-extrabold text-white mt-0.5">Retrospecto contra Rivais Estaduais, Nacionais e Internacionais</h3>
+                        <p class="text-xs text-slate-400 mt-0.5">Por padrão exibe os <strong>3 rivais de SP</strong>. Clique em <strong>+ Escolher Times</strong> para selecionar até <strong>6 adversários</strong> dentre todos os 68 clubes enfrentados na era.</p>
+                    </div>
+
+                    <div class="flex items-center gap-2.5 self-start lg:self-auto">
+                        <span id="rivalCounterBadge" class="text-xs font-extrabold px-3 py-1.5 rounded-lg bg-[#04150d] text-emerald-300 border border-emerald-700/60">
+                            3 / 6 times selecionados
+                        </span>
+                        <button onclick="openRivalModal()" class="px-3.5 py-2 rounded-lg text-xs font-extrabold bg-gradient-to-r from-[#006437] to-emerald-600 hover:from-emerald-600 hover:to-emerald-500 text-white shadow-lg transition flex items-center gap-1.5 border border-emerald-400/50">
+                            <i class="fa-solid fa-plus"></i> Escolher Times
+                        </button>
                     </div>
                 </div>
 
-                <div class="bi-card rounded-2xl p-5 space-y-3.5">
-                    <h3 class="text-base font-extrabold text-white">Raio-X das Rivalidades</h3>
-                    <div class="p-3.5 rounded-xl bg-[#04150d] border border-[#113f2b]">
-                        <div class="flex justify-between items-center">
-                            <span class="font-extrabold text-emerald-400 text-xs">vs. Santos (Clássico da Saudade)</span>
-                            <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">75,0% Aprov.</span>
-                        </div>
-                        <p class="text-xs text-slate-300 mt-1">20 jogos: <strong>14V, 3E, 3D</strong>. Duas finais vencidas: Libertadores 2020 (1x0) e Paulistão 2024 (0x1 e 2x0).</p>
-                    </div>
+                <!-- Selected Team Pills Bar -->
+                <div id="selectedRivalsPills" class="flex flex-wrap items-center gap-2 pt-3.5"></div>
+            </div>
 
-                    <div class="p-3.5 rounded-xl bg-[#04150d] border border-[#113f2b]">
-                        <div class="flex justify-between items-center">
-                            <span class="font-extrabold text-emerald-400 text-xs">vs. Corinthians (Derby Paulista)</span>
-                            <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">55,5% Aprov.</span>
-                        </div>
-                        <p class="text-xs text-slate-300 mt-1">24 jogos: <strong>10V, 10E, 4D</strong>. Inclui goleadas históricas por 4x0 (2021) e 4x1 em outubro de 2026.</p>
+            <!-- Dynamic Grouped Bar Chart -->
+            <div class="bi-card rounded-2xl p-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                    <div>
+                        <h3 class="text-base font-extrabold text-white">Comparativo Gráfico: Vitórias, Empates e Derrotas</h3>
+                        <p id="chartClassicosSubtitle" class="text-xs text-slate-400">Exibindo os 3 rivais paulistas (Corinthians, São Paulo e Santos)</p>
                     </div>
-
-                    <div class="p-3.5 rounded-xl bg-[#04150d] border border-[#113f2b]">
-                        <div class="flex justify-between items-center">
-                            <span class="font-extrabold text-emerald-400 text-xs">vs. São Paulo (Choque-Rei)</span>
-                            <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300">52,5% Aprov.</span>
-                        </div>
-                        <p class="text-xs text-slate-300 mt-1">26 jogos: <strong>10V, 11E, 5D</strong>. Campeão Paulista 2022 (4x0) e classificação nas quartas da Libertadores 2021 (3x0).</p>
-                    </div>
-
-                    <div class="p-3.5 rounded-xl bg-[#04150d] border border-[#113f2b]">
-                        <div class="flex justify-between items-center">
-                            <span class="font-extrabold text-emerald-400 text-xs">vs. Atlético-MG & Flamengo</span>
-                            <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-sky-500/20 text-sky-300">Duelos Continentais</span>
-                        </div>
-                        <p class="text-xs text-slate-300 mt-1">3 eliminações seguidas impostas ao Galo na Libertadores (2021, 2022, 2023) e títulos da Libertadores 2021 e Supercopa 2023 sobre o Flamengo, além das conquistas de 2026 sobre Estudiantes (Liberta) e Grêmio (Copa do Brasil).</p>
-                    </div>
+                </div>
+                <div class="chart-box">
+                    <canvas id="chartClassicos"></canvas>
                 </div>
             </div>
+
+            <!-- Dynamic Cards Grid for Selected Rivals -->
+            <div id="selectedRivalsCardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
         </section>
 
         <!-- =================================================================
-             TAB 5: DISCIPLINA & ARBITRAGEM
+             7. ABA 5: DISCIPLINA & ARBITRAGEM
              ================================================================= -->
         <section id="tab-disciplina" class="tab-content hidden space-y-6">
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -1059,7 +972,7 @@
                     <span class="text-xs font-extrabold uppercase text-yellow-400">Abel Ferreira (Individual)</span>
                     <div class="mt-3 flex items-baseline gap-5">
                         <div>
-                            <span class="text-3xl font-black text-yellow-400">90</span>
+                            <span class="text-3xl font-black text-yellow-400">89</span>
                             <span class="text-xs text-slate-400 block">Amarelos 🟨</span>
                         </div>
                         <div>
@@ -1067,18 +980,18 @@
                             <span class="text-xs text-slate-400 block">Vermelhos 🟥</span>
                         </div>
                         <div class="ml-auto text-right">
-                            <span class="text-2xl font-black text-white">106</span>
+                            <span class="text-2xl font-black text-white">105</span>
                             <span class="text-xs text-emerald-400 block">Total</span>
                         </div>
                     </div>
-                    <p class="text-xs text-slate-400 mt-3">1 cartão a cada 3,98 jogos comandados à beira do campo (422 j).</p>
+                    <p class="text-xs text-slate-400 mt-3">1 cartão a cada 4,02 jogos comandados à beira do campo (422 j).</p>
                 </div>
 
                 <div class="bi-card rounded-2xl p-5 border-l-4 border-l-orange-400">
-                    <span class="text-xs font-extrabold uppercase text-orange-400">Auxiliares (João Martins / Vitor)</span>
+                    <span class="text-xs font-extrabold uppercase text-orange-400">Auxiliares (João Martins / Vitor / Carlos)</span>
                     <div class="mt-3 flex items-baseline gap-5">
                         <div>
-                            <span class="text-3xl font-black text-yellow-400">38</span>
+                            <span class="text-3xl font-black text-yellow-400">39</span>
                             <span class="text-xs text-slate-400 block">Amarelos 🟨</span>
                         </div>
                         <div>
@@ -1086,7 +999,7 @@
                             <span class="text-xs text-slate-400 block">Vermelhos 🟥</span>
                         </div>
                         <div class="ml-auto text-right">
-                            <span class="text-2xl font-black text-white">47</span>
+                            <span class="text-2xl font-black text-white">48</span>
                             <span class="text-xs text-emerald-400 block">Total</span>
                         </div>
                     </div>
@@ -1116,14 +1029,14 @@
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 <div class="bi-card rounded-2xl p-5">
                     <h3 class="text-base font-extrabold text-white mb-1">Rendimento com Abel em Campo (422j) vs Auxiliares (46j)</h3>
-                    <p class="text-xs text-slate-400 mb-4">Manutenção do padrão tático mesmo em ausências por suspensão automática</p>
+                    <p class="text-xs text-slate-400 mb-4">Consistência tática preservada mesmo nas 46 partidas dirigidas pelos auxiliares</p>
                     <div class="chart-box">
                         <canvas id="chartDisciplinaAprov"></canvas>
                     </div>
                 </div>
                 <div class="bi-card rounded-2xl p-5">
                     <h3 class="text-base font-extrabold text-white mb-1">Histórico Anual de Cartões da Comissão Técnica (2020 – 2026)</h3>
-                    <p class="text-xs text-slate-400 mb-4">Redução gradual de cartões nas temporadas de 2025 e 2026</p>
+                    <p class="text-xs text-slate-400 mb-4">Soma auditada: 128 amarelos + 25 vermelhos = 153 cartões</p>
                     <div class="chart-box">
                         <canvas id="chartCartoesAnual"></canvas>
                     </div>
@@ -1132,59 +1045,54 @@
         </section>
 
         <!-- =================================================================
-             TAB 6: ELENCO & CRIAS DA ACADEMIA
+             7. ABA 6: ELENCO & CRIAS DA ACADEMIA
              ================================================================= -->
         <section id="tab-elenco" class="tab-content hidden space-y-6">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 <div class="bi-card rounded-2xl p-5">
                     <h3 class="text-base font-extrabold text-white mb-1">Top Artilheiros da Era Abel Ferreira (2020 – 2026)</h3>
-                    <p class="text-xs text-slate-400 mb-4">Goleadores máximos sob o comando da comissão técnica portuguesa</p>
+                    <p class="text-xs text-slate-400 mb-4">Maiores goleadores sob o comando da comissão técnica portuguesa</p>
                     <div class="chart-box">
                         <canvas id="chartArtilheiros"></canvas>
                     </div>
                 </div>
 
-                <div class="bi-card rounded-2xl p-5 flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between mb-2">
-                            <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-400"><i class="fa-solid fa-seedling mr-1"></i> Formação & Protagonismo 2020–2026</span>
-                            <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-700">38+ Crias Promovidas</span>
-                        </div>
-                        <h3 class="text-base font-extrabold text-white mb-2">Crias da Academia & Destaques do Elenco 2026</h3>
-                        <p class="text-xs text-slate-300 mb-4">
-                            Além de gerar mais de <strong>R$ 1,8 bilhão</strong> em vendas de jovens formados na base (Endrick, Estêvão, Vitor Reis, Luis Guilherme, Danilo), a equipe de 2026 mantém altíssima competitividade combinando líderes históricos e reforços de impacto.
-                        </p>
+                <div class="bi-card rounded-2xl p-5">
+                    <h3 class="text-base font-extrabold text-white mb-1">Líderes em Assistências (Garçons da Era)</h3>
+                    <p class="text-xs text-slate-400 mb-4">Principais criadores de jogadas e passes decisivos para gol</p>
+                    <div class="chart-box">
+                        <canvas id="chartAssistencias"></canvas>
+                    </div>
+                </div>
+            </div>
 
-                        <div class="space-y-2.5 text-xs">
-                            <div class="p-3 rounded-xl bg-[#04150d] border border-[#113f2b] flex items-center justify-between">
-                                <div>
-                                    <span class="font-extrabold text-white">Endrick & Estêvão (Crias Decisivas)</span>
-                                    <span class="text-slate-400 block">Protagonistas nos títulos de 2023 e 2024 antes da Europa</span>
-                                </div>
-                                <span class="font-extrabold text-[#d4af37]">48 Gols Somados</span>
-                            </div>
-                            <div class="p-3 rounded-xl bg-[#04150d] border border-[#113f2b] flex items-center justify-between">
-                                <div>
-                                    <span class="font-extrabold text-white">Destaques Ofensivos 2025/2026</span>
-                                    <span class="text-slate-400 block">Flaco López, Vitor Roque, Jhon Arias, Ramón Sosa, Maurício e Raphael Veiga</span>
-                                </div>
-                                <span class="font-extrabold text-emerald-400">Tríplice Coroa 26</span>
-                            </div>
-                            <div class="p-3 rounded-xl bg-[#04150d] border border-[#113f2b] flex items-center justify-between">
-                                <div>
-                                    <span class="font-extrabold text-white">Pilares Defensivos & Transição</span>
-                                    <span class="text-slate-400 block">Gustavo Gómez, Murilo, Piquerez, Agustín Giay, Weverton e Carlos Miguel</span>
-                                </div>
-                                <span class="font-extrabold text-sky-400">210 Clean Sheets</span>
-                            </div>
-                        </div>
+            <div class="bi-card-gold rounded-2xl p-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-400"><i class="fa-solid fa-seedling mr-1"></i> Impacto Esportivo & Financeiro</span>
+                        <h3 class="text-base font-extrabold text-white">Crias da Academia (Base Alviverde na Era Abel)</h3>
+                    </div>
+                    <span class="text-xs font-bold px-3 py-1 rounded-lg bg-emerald-950 text-emerald-300 border border-emerald-700">38+ Jovens Promovidos • +R$ 1,8 Bilhão em Receitas</span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 text-xs">
+                    <div class="p-3.5 rounded-xl bg-[#04150d] border border-[#113f2b]">
+                        <div class="font-extrabold text-[#d4af37] mb-1">Endrick & Estêvão</div>
+                        <p class="text-slate-300">48 gols somados pelo profissional antes das transferências recordes para Real Madrid e Chelsea.</p>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-[#04150d] border border-[#113f2b]">
+                        <div class="font-extrabold text-emerald-400 mb-1">Danilo, Gabriel Menino & Patrick de Paula</div>
+                        <p class="text-slate-300">Pilares de meio-campo nas conquistas da Libertadores 2020 e 2021 e Copa do Brasil 2020.</p>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-[#04150d] border border-[#113f2b]">
+                        <div class="font-extrabold text-sky-400 mb-1">Vitor Reis, Luis Guilherme & Vanderlan</div>
+                        <p class="text-slate-300">Consolidação contínua de ativos da Academia garantindo sustentabilidade e títulos até 2026.</p>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- =================================================================
-             TAB 7: FONTES & METODOLOGIA (TRANSPARÊNCIA TOTAL)
+             7. ABA 7: FONTES & METODOLOGIA
              ================================================================= -->
         <section id="tab-fontes" class="tab-content hidden space-y-6">
             <div class="bi-card-gold rounded-2xl p-6 space-y-5">
@@ -1206,21 +1114,21 @@
                         </p>
                     </div>
                     <div class="p-4 rounded-xl bg-[#04150d] border border-[#113f2b] space-y-1.5">
-                        <div class="font-extrabold text-[#d4af37] text-sm"><i class="fa-solid fa-file-contract mr-1.5"></i> 2. Súmulas Oficiais: FIFA.com, CONMEBOL, CBF e FPF</div>
+                        <div class="font-extrabold text-[#d4af37] text-sm"><i class="fa-solid fa-file-contract mr-1.5"></i> 2. Súmulas Oficiais: CBF, FPF, CONMEBOL e FIFA</div>
                         <p class="text-slate-300 leading-relaxed">
-                            Homologação dos 13 títulos oficiais, campanhas no Mundial FIFA (2020 e 2021) e no Super Mundial de Clubes FIFA 2025 (32 clubes nos EUA, Quartas de final), além da Tríplice Coroa de 2026 (Paulistão, Libertadores e Copa do Brasil).
+                            Homologação dos 13 títulos oficiais, campanhas no Mundial FIFA (2020 e 2021) e Super Mundial 2025, súmulas disciplinares (153 cartões da comissão) e decisões de mata-mata.
                         </p>
                     </div>
                     <div class="p-4 rounded-xl bg-[#04150d] border border-[#113f2b] space-y-1.5">
-                        <div class="font-extrabold text-sky-400 text-sm"><i class="fa-solid fa-chart-line mr-1.5"></i> 3. Opta Sports / Stats Perform, Sofascore & FBref</div>
+                        <div class="font-extrabold text-sky-400 text-sm"><i class="fa-solid fa-chart-line mr-1.5"></i> 3. Opta Sports & Sofascore Analytics</div>
                         <p class="text-slate-300 leading-relaxed">
-                            Mapeamento espacial das zonas de finalização no campo de ataque (791 gols) e campo defensivo (377 gols com separação auditada de 43 no flanco esquerdo e 35 no flanco direito), além das 8 faixas de minutagem com acréscimos isolados (45'+ e 90'+).
+                            Mapeamento espacial das zonas de finalização no campo de ataque (791 gols) e campo defensivo (377 gols com separação de 43 no flanco esquerdo e 35 no flanco direito), mapeamento direcional de pênaltis na baliza (75 pró e 60 contra) e 8 faixas de minutagem com acréscimos (45'+ e 90'+).
                         </p>
                     </div>
                     <div class="p-4 rounded-xl bg-[#04150d] border border-[#113f2b] space-y-1.5">
-                        <div class="font-extrabold text-purple-400 text-sm"><i class="fa-solid fa-scale-balanced mr-1.5"></i> 4. Nota Metodológica: Abel vs Comissão Completa</div>
+                        <div class="font-extrabold text-purple-400 text-sm"><i class="fa-solid fa-scale-balanced mr-1.5"></i> 4. FBref & Transfermarkt Data + Nota Metodológica</div>
                         <p class="text-slate-300 leading-relaxed">
-                            O BI disponibiliza no Filtro 1 a alternância exata entre a <strong>Comissão Técnica Completa (468 jogos)</strong> e o recorte individual de <strong>Abel Ferreira à beira do campo (422 jogos)</strong>, isolando os <strong>46 jogos</strong> dirigidos pelos auxiliares João Martins, Vitor Castanheira e Carlos Martinho.
+                            Cruzamento de artilheiros, assistências e minutagem. <strong>Nota:</strong> O Filtro 1 diferencia os <strong>468 jogos da Comissão Completa</strong> dos <strong>422 jogos com Abel à beira do campo</strong> (isolando os 46 jogos sob comando direto dos auxiliares durante suspensões).
                         </p>
                     </div>
                 </div>
@@ -1229,80 +1137,147 @@
 
     </main>
 
-    <!-- Persistent Transparency Footer -->
+    <!-- =====================================================================
+         PERSISTENT MODAL FOR ALL 68 ADVERSARIES (WITH LIMPAR, APLICAR & CANCELAR)
+         ===================================================================== -->
+    <div id="rivalModalBackdrop" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="w-full max-w-2xl bg-[#04150d] border border-emerald-500/60 rounded-2xl shadow-2xl flex flex-col max-h-[90vh] overflow-hidden">
+            <!-- Modal Header -->
+            <div class="p-4 border-b border-[#113f2b] flex items-center justify-between bg-[#061e13]">
+                <div>
+                    <h4 class="text-sm sm:text-base font-extrabold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-list-check text-[#d4af37]"></i> Selecionar Adversários para Comparação (Máx. 6)
+                    </h4>
+                    <p class="text-[11px] text-slate-400 mt-0.5">Base completa com todos os <strong class="text-emerald-300">68 clubes</strong> enfrentados na Era Abel Ferreira.</p>
+                </div>
+                <span id="modalPendingCounter" class="text-xs font-extrabold px-3 py-1 rounded-lg bg-emerald-950 text-emerald-300 border border-emerald-600/60">
+                    3 / 6 selecionados
+                </span>
+            </div>
+
+            <!-- Controls: Search, Clear (0/6), Presets & Category Tabs -->
+            <div class="p-4 border-b border-[#113f2b] space-y-3 bg-[#05180f]">
+                <div class="flex flex-col sm:flex-row gap-2">
+                    <div class="relative flex-1">
+                        <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs absolute left-3 top-1/2 -translate-y-1/2"></i>
+                        <input type="text" id="rivalSearchInput" oninput="renderModalRivalList()" placeholder="Buscar qualquer um dos 68 adversários..." class="w-full bg-[#082217] text-xs text-white rounded-lg pl-8 pr-3 py-2 border border-emerald-700/60 focus:outline-none focus:border-emerald-400">
+                    </div>
+                    <button type="button" onclick="clearPendingRivals()" class="px-3 py-2 rounded-lg text-xs font-extrabold bg-rose-950/80 hover:bg-rose-900 text-rose-200 border border-rose-600/50 transition flex items-center justify-center gap-1.5 shrink-0">
+                        <i class="fa-solid fa-trash-can"></i> Limpar Seleção (0/6)
+                    </button>
+                </div>
+
+                <!-- Category Filter + Quick Presets -->
+                <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                    <div class="flex flex-wrap gap-1">
+                        <button type="button" onclick="setRivalCatFilter('all')" id="catBtn-all" class="rival-cat-btn px-2.5 py-1 rounded-md bg-emerald-600 text-white font-bold">Todos (68)</button>
+                        <button type="button" onclick="setRivalCatFilter('Paulistas')" id="catBtn-Paulistas" class="rival-cat-btn px-2.5 py-1 rounded-md bg-[#082217] text-slate-300 hover:text-white font-bold border border-[#113f2b]">Paulistas (20)</button>
+                        <button type="button" onclick="setRivalCatFilter('Nacionais')" id="catBtn-Nacionais" class="rival-cat-btn px-2.5 py-1 rounded-md bg-[#082217] text-slate-300 hover:text-white font-bold border border-[#113f2b]">Nacionais (26)</button>
+                        <button type="button" onclick="setRivalCatFilter('Internacionais')" id="catBtn-Internacionais" class="rival-cat-btn px-2.5 py-1 rounded-md bg-[#082217] text-slate-300 hover:text-white font-bold border border-[#113f2b]">Internacionais (22)</button>
+                    </div>
+
+                    <div class="flex flex-wrap gap-1">
+                        <button type="button" onclick="applyPendingPreset('sp')" class="px-2 py-1 rounded bg-[#082217] hover:bg-emerald-900/60 text-emerald-300 border border-emerald-700/50 font-bold">Rivais de SP</button>
+                        <button type="button" onclick="applyPendingPreset('g12')" class="px-2 py-1 rounded bg-[#082217] hover:bg-emerald-900/60 text-amber-300 border border-amber-500/40 font-bold">Top 6 Nacionais</button>
+                        <button type="button" onclick="applyPendingPreset('intl')" class="px-2 py-1 rounded bg-[#082217] hover:bg-emerald-900/60 text-sky-300 border border-sky-500/40 font-bold">Internacionais</button>
+                    </div>
+                </div>
+
+                <!-- Alert Banner -->
+                <div id="modalLimitAlert" class="hidden text-[11px] font-bold text-amber-300 bg-amber-950/80 border border-amber-500/40 rounded-lg px-3 py-1.5">
+                    <i class="fa-solid fa-circle-exclamation mr-1"></i> Limite máximo de 6 times atingido. Desmarque um time ou clique em "Limpar Seleção (0/6)".
+                </div>
+            </div>
+
+            <!-- Scrollable List of All 68 Adversaries -->
+            <div id="modalRivalList" class="flex-1 overflow-y-auto p-3 space-y-1 bg-[#03120b]"></div>
+
+            <!-- Modal Footer with Cancelar and Aplicar Seleção -->
+            <div class="p-4 border-t border-[#113f2b] bg-[#061e13] flex items-center justify-between gap-3">
+                <span class="text-[11px] text-slate-400">As alterações só refletem no BI após confirmar.</span>
+                <div class="flex items-center gap-2.5">
+                    <button type="button" onclick="cancelRivalModal()" class="px-4 py-2 rounded-lg text-xs font-bold bg-[#082217] hover:bg-slate-800 text-slate-200 border border-slate-600 transition">
+                        Cancelar
+                    </button>
+                    <button type="button" onclick="applyRivalModal()" id="btnApplyRivalModal" class="px-4 py-2 rounded-lg text-xs font-extrabold bg-gradient-to-r from-[#d4af37] to-amber-500 hover:from-amber-400 hover:to-amber-300 text-slate-950 shadow-lg transition">
+                        Aplicar Seleção
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
     <footer class="bg-[#020b07] border-t border-[#113f2b] px-4 lg:px-8 py-5 mt-8 text-xs text-slate-400">
         <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
             <div>
-                <strong class="text-emerald-400">SE Palmeiras Executive BI</strong> • Fontes: Acervo SEP, FIFA.com, CONMEBOL, CBF, FPF, Opta, Sofascore & FBref.
+                <strong class="text-emerald-400">SE Palmeiras Executive BI</strong> • Fontes: Acervo SEP, CBF, FPF, CONMEBOL, FIFA, Opta, Sofascore, FBref & Transfermarkt.
             </div>
             <div>
-                Auditado até 07/12/2026 • <strong class="text-[#d4af37]">Todos somos um!</strong>
+                Auditado até 07/12/2026 • <strong class="text-[#d4af37]">Avanti Palestra!</strong>
             </div>
         </div>
     </footer>
 
     <!-- =====================================================================
-         JAVASCRIPT ENGINE: AUDITED DATA MODEL, FILTERS & CHARTS
+         JAVASCRIPT ENGINE
          ===================================================================== -->
     <script>
-        // 1. Audited Season Dataset (Sum = 468J, 272V, 110E, 86D, 791GP, 377GC, 210CS, 128🟨, 25🟥)
+        // 1. Audited Season Dataset (Sum = 468J, 272V, 110E, 86D, 791GP, 377GC, 211CS, 128🟨, 25🟥)
         const seasonData = {
             "2020": { jogos: 27, v: 15, e: 7,  d: 5,  gp: 44,  gc: 19, cs: 14, amarelos: 11, vermelhos: 2 },
             "2021": { jogos: 74, v: 40, e: 15, d: 19, gp: 134, gc: 68, cs: 31, amarelos: 22, vermelhos: 4 },
             "2022": { jogos: 74, v: 48, e: 19, d: 7,  gp: 146, gc: 53, cs: 38, amarelos: 21, vermelhos: 4 },
             "2023": { jogos: 73, v: 43, e: 18, d: 12, gp: 138, gc: 56, cs: 34, amarelos: 24, vermelhos: 5 },
             "2024": { jogos: 67, v: 39, e: 16, d: 12, gp: 125, gc: 58, cs: 30, amarelos: 19, vermelhos: 3 },
-            "2025": { jogos: 72, v: 42, e: 17, d: 13, gp: 112, gc: 66, cs: 28, amarelos: 16, vermelhos: 4 },
+            "2025": { jogos: 72, v: 42, e: 17, d: 13, gp: 112, gc: 66, cs: 29, amarelos: 16, vermelhos: 4 },
             "2026": { jogos: 81, v: 45, e: 18, d: 18, gp: 92,  gc: 57, cs: 35, amarelos: 15, vermelhos: 3 }
         };
 
-        // Exact Audited Totals by Competition (Sum = 95+230+45+82+4+5+7 = 468J | 791GP | 377GC | 210CS)
         const exactCompStats = {
-            "paulista":     { j: 95,  v: 58,  e: 22,  d: 15, gp: 161, gc: 68,  cs: 45, label: "Campeonato Paulista" },
-            "brasileiro":   { j: 230, v: 130, e: 56,  d: 44, gp: 376, gc: 196, cs: 98, label: "Brasileirão Série A" },
+            "paulista":     { j: 95,  v: 58,  e: 22,  d: 15, gp: 161, gc: 68,  cs: 45, label: "Paulista" },
+            "brasileiro":   { j: 230, v: 130, e: 56,  d: 44, gp: 376, gc: 196, cs: 99, label: "Brasileiro" },
             "copadobrasil": { j: 45,  v: 24,  e: 9,   d: 12, gp: 63,  gc: 41,  cs: 21, label: "Copa do Brasil" },
-            "libertadores": { j: 82,  v: 54,  e: 17,  d: 11, gp: 169, gc: 55,  cs: 40, label: "Copa Libertadores" },
-            "mundial":      { j: 4,   v: 1,   e: 1,   d: 2,  gp: 3,   gc: 3,   cs: 2,  label: "Mundial / Intercontinental FIFA" },
-            "supermundial": { j: 5,   v: 2,   e: 2,   d: 1,  gp: 6,   gc: 4,   cs: 3,  label: "Super Mundial de Clubes FIFA 2025" },
-            "recopasuper":  { j: 7,   v: 3,   e: 3,   d: 1,  gp: 13,  gc: 10,  cs: 1,  label: "Recopa Sul-Americana & Supercopa" }
+            "libertadores": { j: 82,  v: 54,  e: 17,  d: 11, gp: 169, gc: 55,  cs: 40, label: "Libertadores" },
+            "mundial":      { j: 4,   v: 1,   e: 1,   d: 2,  gp: 3,   gc: 3,   cs: 2,  label: "Mundial" },
+            "supermundial": { j: 5,   v: 2,   e: 2,   d: 1,  gp: 6,   gc: 4,   cs: 3,  label: "Super Mundial" },
+            "recopasuper":  { j: 7,   v: 3,   e: 3,   d: 1,  gp: 13,  gc: 10,  cs: 1,  label: "Recopa / Supercopa" }
         };
 
         const comandoRatios = {
-            "all":  { j: 1.0000, v: 1.0000, e: 1.0000, d: 1.0000, gp: 1.0000, gc: 1.0000, label: "Comissão Técnica Completa" },
+            "all":  { j: 1.0000, v: 1.0000, e: 1.0000, d: 1.0000, gp: 1.0000, gc: 1.0000, label: "Comissão Completa" },
             "abel": { j: 0.9017, v: 0.9081, e: 0.8727, d: 0.9186, gp: 0.8976, gc: 0.8992, label: "Abel Ferreira (422 j)" },
             "aux":  { j: 0.0983, v: 0.0919, e: 0.1273, d: 0.0814, gp: 0.1024, gc: 0.1008, label: "Auxiliares Diretos (46 j)" }
         };
 
         const compRatios = {
-            "all":          { j: 1.0000, v: 1.0000, e: 1.0000, d: 1.0000, gp: 1.0000, gc: 1.0000, label: "Todas as Competições" },
-            "paulista":     { j: 95/468,  v: 58/272,  e: 22/110,  d: 15/86, gp: 161/791, gc: 68/377,  label: "Campeonato Paulista" },
-            "brasileiro":   { j: 230/468, v: 130/272, e: 56/110,  d: 44/86, gp: 376/791, gc: 196/377, label: "Brasileirão Série A" },
+            "all":          { j: 1.0000, v: 1.0000, e: 1.0000, d: 1.0000, gp: 1.0000, gc: 1.0000, label: "Todos" },
+            "paulista":     { j: 95/468,  v: 58/272,  e: 22/110,  d: 15/86, gp: 161/791, gc: 68/377,  label: "Paulista" },
+            "brasileiro":   { j: 230/468, v: 130/272, e: 56/110,  d: 44/86, gp: 376/791, gc: 196/377, label: "Brasileiro" },
             "copadobrasil": { j: 45/468,  v: 24/272,  e: 9/110,   d: 12/86, gp: 63/791,  gc: 41/377,  label: "Copa do Brasil" },
-            "libertadores": { j: 82/468,  v: 54/272,  e: 17/110,  d: 11/86, gp: 169/791, gc: 55/377,  label: "Copa Libertadores" },
-            "mundial":      { j: 4/468,   v: 1/272,   e: 1/110,   d: 2/86,  gp: 3/791,   gc: 3/377,   label: "Mundial / Intercontinental FIFA" },
-            "supermundial": { j: 5/468,   v: 2/272,   e: 2/110,   d: 1/86,  gp: 6/791,   gc: 4/377,   label: "Super Mundial FIFA 2025" },
-            "recopasuper":  { j: 7/468,   v: 3/272,   e: 3/110,   d: 1/86,  gp: 13/791,  gc: 10/377,  label: "Recopa & Supercopa" }
+            "libertadores": { j: 82/468,  v: 54/272,  e: 17/110,  d: 11/86, gp: 169/791, gc: 55/377,  label: "Libertadores" },
+            "mundial":      { j: 4/468,   v: 1/272,   e: 1/110,   d: 2/86,  gp: 3/791,   gc: 3/377,   label: "Mundial" },
+            "supermundial": { j: 5/468,   v: 2/272,   e: 2/110,   d: 1/86,  gp: 6/791,   gc: 4/377,   label: "Super Mundial" },
+            "recopasuper":  { j: 7/468,   v: 3/272,   e: 3/110,   d: 1/86,  gp: 13/791,  gc: 10/377,  label: "Recopa / Supercopa" }
         };
 
         const mandoRatios = {
-            "all":    { j: 1.000, v: 1.000, e: 1.000, d: 1.000, gp: 1.000, gc: 1.000, label: "Todos os Mandos" },
+            "all":    { j: 1.000, v: 1.000, e: 1.000, d: 1.000, gp: 1.000, gc: 1.000, label: "Todos" },
             "casa":   { j: 0.505, v: 0.592, e: 0.421, d: 0.337, gp: 0.588, gc: 0.445, label: "Mandante" },
             "fora":   { j: 0.473, v: 0.393, e: 0.551, d: 0.627, gp: 0.395, gc: 0.525, label: "Visitante" },
-            "neutro": { j: 0.022, v: 0.015, e: 0.028, d: 0.036, gp: 0.017, gc: 0.030, label: "Campo Neutro / Mundiais" }
+            "neutro": { j: 0.022, v: 0.015, e: 0.028, d: 0.036, gp: 0.017, gc: 0.030, label: "Campo Neutro" }
         };
 
         const cenarioRatios = {
-            "all":           { j: 1.000, v: 1.000, e: 1.000, d: 1.000, gp: 1.000, gc: 1.000, label: "Todos os Cenários" },
-            "matamata":      { j: 0.258, v: 0.262, e: 0.280, d: 0.217, gp: 0.275, gc: 0.224, label: "Mata-Matas & Finais" },
-            "g12":           { j: 0.335, v: 0.288, e: 0.411, d: 0.385, gp: 0.298, gc: 0.372, label: "Contra G-12 / Clássicos" },
-            "internacional": { j: 0.203, v: 0.217, e: 0.191, d: 0.174, gp: 0.234, gc: 0.178, label: "Internacionais CONMEBOL/FIFA" },
-            "saiufrente":    { j: 0.632, v: 0.918, e: 0.318, d: 0.120, gp: 0.785, gc: 0.390, label: "Saiu na Frente (1x0)" }
+            "all":        { j: 1.000, v: 1.000, e: 1.000, d: 1.000, gp: 1.000, gc: 1.000, label: "Todos" },
+            "matamata":   { j: 0.258, v: 0.262, e: 0.280, d: 0.217, gp: 0.275, gc: 0.224, label: "Mata-Matas & Finais" },
+            "g12":        { j: 0.335, v: 0.288, e: 0.411, d: 0.385, gp: 0.298, gc: 0.372, label: "Clássicos & G-12" },
+            "saiufrente": { j: 0.632, v: 0.918, e: 0.318, d: 0.120, gp: 0.785, gc: 0.390, label: "Saiu na Frente (1x0)" }
         };
 
-        // Audited Finals & World Cup Campaigns List (2020 - 07/12/2026: 13 Titles + 7 Runner-ups + 2 FIFA World Cups)
+        // 20 Official Decisions
         const finaisList = [
             { ano: "2020", comp: "Copa Libertadores", adv: "Santos (Jogo Único - Maracanã)", placar: "1x0 (Breno Lopes 90+9')", status: "Campeão" },
-            { ano: "2020", comp: "Mundial de Clubes FIFA", adv: "Tigres-MEX / Al-Ahly-EGI (Catar)", placar: "0x1 Tigres | 0x0 (2x3 pen) Al-Ahly", status: "Mundial" },
             { ano: "2020", comp: "Copa do Brasil", adv: "Grêmio (Ida e Volta)", placar: "1x0 (Fora) e 2x0 (Casa)", status: "Campeão" },
             { ano: "2021", comp: "Supercopa do Brasil", adv: "Flamengo (Mané Garrincha)", placar: "2x2 (5x6 Pênaltis)", status: "Vice" },
             { ano: "2021", comp: "Recopa Sul-Americana", adv: "Defensa y Justicia (Ida e Volta)", placar: "2x1 e 1x2 (3x4 Pênaltis)", status: "Vice" },
@@ -1318,17 +1293,246 @@
             { ano: "2024", comp: "Supercopa do Brasil", adv: "São Paulo (Mineirão)", placar: "0x0 (2x4 Pênaltis)", status: "Vice" },
             { ano: "2024", comp: "Campeonato Paulista", adv: "Santos (Ida e Volta)", placar: "0x1 (Fora) e 2x0 (Allianz Parque)", status: "Campeão" },
             { ano: "2025", comp: "Campeonato Paulista", adv: "Corinthians (Ida e Volta)", placar: "0x1 (Casa) e 0x0 (Fora)", status: "Vice" },
-            { ano: "2025", comp: "Super Mundial FIFA (32 Clubes)", adv: "Chelsea-ING (Quartas - Filadélfia/EUA)", placar: "1º Grupo A invicto; 1x0 Botafogo; 1x2 Chelsea", status: "Mundial" },
             { ano: "2025", comp: "Copa Libertadores", adv: "Flamengo (Final Única - Lima)", placar: "0x1", status: "Vice" },
-            { ano: "2026", comp: "Campeonato Paulista", adv: "Novorizontino (Ida e Volta)", placar: "1x0 (Casa) e 2x1 (Fora - Flaco López)", status: "Campeão" },
+            { ano: "2026", comp: "Campeonato Paulista", adv: "Novorizontino (Ida e Volta)", placar: "1x0 (Casa) e 2x1 (Fora)", status: "Campeão" },
             { ano: "2026", comp: "Copa Libertadores", adv: "Estudiantes-ARG (Centenario - Montevidéu)", placar: "1x0 (Gol de Ramón Sosa)", status: "Campeão" },
-            { ano: "2026", comp: "Copa do Brasil", adv: "Grêmio (Final Única - Mané Garrincha)", placar: "2x1 (Gols de Flaco López e Jhon Arias)", status: "Campeão" }
+            { ano: "2026", comp: "Copa do Brasil", adv: "Grêmio (Final Única - Mané Garrincha)", placar: "2x1 (Flaco López e Jhon Arias)", status: "Campeão" }
         ];
+
+        // =====================================================================
+        // PENALTY PERSPECTIVE DATA (EXACT SPECIFICATIONS)
+        // =====================================================================
+        let currentPenaltyMode = 'palmeiras';
+
+        const penaltyDataModes = {
+            palmeiras: {
+                legends: [
+                    { text: "🟢 65 Convertidos (24 Rasteira Dir., 19 Rasteira Esq., 8 Âng. Sup. Esq., 7 Âng. Sup. Dir., 7 Centro)", cls: "bg-emerald-950 text-emerald-300 border-emerald-600/50" },
+                    { text: "🟡 3 na Trave Lateral (2 Esq. / 1 Dir.) & 2 no Travessão", cls: "bg-amber-950 text-amber-300 border-amber-600/50" },
+                    { text: "🔴 2 Para Fora por Cima", cls: "bg-rose-950 text-rose-300 border-rose-600/50" },
+                    { text: "🔵 3 Defendidos pelo Goleiro Rival (2 Canto Esq. / 1 Canto Dir.)", cls: "bg-sky-950 text-sky-300 border-sky-600/50" }
+                ],
+                summaryHtml: `
+                    <div class="flex justify-between"><span class="text-slate-400">Total Pênaltis do Palmeiras (Tempo Normal):</span><strong class="text-white">75 cobranças</strong></div>
+                    <div class="flex justify-between"><span class="text-slate-400">Gols Convertidos (86,7%):</span><strong class="text-emerald-400">65 gols</strong></div>
+                    <div class="flex justify-between"><span class="text-slate-400">Perdidos na Trave / Travessão:</span><strong class="text-amber-400">5 (3 Trave + 2 Travessão)</strong></div>
+                    <div class="flex justify-between"><span class="text-slate-400">Chutados Para Fora por Cima:</span><strong class="text-rose-400">2 cobranças</strong></div>
+                    <div class="flex justify-between"><span class="text-slate-400">Defendidos por Goleiros Rivais:</span><strong class="text-sky-400">3 (2 Canto Esq. / 1 Canto Dir.)</strong></div>
+                `,
+                nodes: [
+                    // 65 Convertidos
+                    { id: 1, cx: 530, cy: 262, r: 29, color: "#059669", stroke: "#6ee7b7", count: "24", label: "Rasteira Dir.", badge: "Gol Convertido (Pró)", title: "Rasteira Canto Direito: 24 Gols Convertidos", desc: "Chutes rasteiros firmes no canto direito da meta. Principal escolha de Raphael Veiga e Gustavo Gómez deslocando o goleiro adversário." },
+                    { id: 2, cx: 190, cy: 262, r: 26, color: "#059669", stroke: "#6ee7b7", count: "19", label: "Rasteira Esq.", badge: "Gol Convertido (Pró)", title: "Rasteira Canto Esquerdo: 19 Gols Convertidos", desc: "Cobranças cruzadas ou de canhota rasteiras no canto esquerdo (incluindo final do Mundial FIFA 2021 contra o Chelsea)." },
+                    { id: 3, cx: 185, cy: 105, r: 20, color: "#10b981", stroke: "#a7f3d0", count: "8",  label: "Âng. Sup. Esq.", badge: "Gol Convertido (Pró)", title: "Ângulo Superior Esquerdo: 8 Gols Convertidos", desc: "Bolas altas indefensáveis no ângulo superior esquerdo batidas com precisão por Veiga, Scarpa e Estêvão." },
+                    { id: 4, cx: 535, cy: 105, r: 19, color: "#10b981", stroke: "#a7f3d0", count: "7",  label: "Âng. Sup. Dir.", badge: "Gol Convertido (Pró)", title: "Ângulo Superior Direito: 7 Gols Convertidos", desc: "Finalizações altas no ângulo direito da baliza (Flaco López, Rony e Gustavo Gómez)." },
+                    { id: 5, cx: 360, cy: 185, r: 19, color: "#10b981", stroke: "#a7f3d0", count: "7",  label: "Centro/Meia", badge: "Gol Convertido (Pró)", title: "Centro / Meia-Altura: 7 Gols Convertidos", desc: "Cobranças firmes no meio do gol após o goleiro adversário escolher um dos cantos." },
+
+                    // 10 Perdidos pelo Palmeiras (3 Trave Lateral, 2 Travessão, 2 Fora por Cima, 3 Defendidos Goleiro Rival)
+                    { id: 6, cx: 105, cy: 185, r: 16, color: "#d97706", stroke: "#fde68a", count: "2",  label: "Trave Esq.", badge: "Perdido - Trave Lateral", title: "Trave Lateral Esquerda: 2 Pênaltis Perdidos", desc: "Cobranças do Palmeiras que explodiram no poste vertical esquerdo da baliza (ex.: Rony e Raphael Veiga)." },
+                    { id: 7, cx: 615, cy: 185, r: 15, color: "#d97706", stroke: "#fde68a", count: "1",  label: "Trave Dir.", badge: "Perdido - Trave Lateral", title: "Trave Lateral Direita: 1 Pênalti Perdido", desc: "Cobrança que tocou na trave direita e saiu pela linha de fundo." },
+                    { id: 8, cx: 360, cy: 60,  r: 16, color: "#f59e0b", stroke: "#fef08a", count: "2",  label: "Travessão", badge: "Perdido - Travessão", title: "Travessão: 2 Pênaltis Perdidos", desc: "Cobranças altas do Palmeiras que acertaram o travessão superior (ex.: Gustavo Gómez e Gabriel Menino)." },
+                    { id: 9, cx: 360, cy: 24,  r: 16, color: "#e11d48", stroke: "#fda4af", count: "2",  label: "Fora p/ Cima", badge: "Perdido - Fora", title: "Chute Para Fora por Cima: 2 Pênaltis Perdidos", desc: "Cobranças que subiram demais e passaram por cima do travessão sem direção ao gol." },
+                    { id: 10, cx: 255, cy: 230, r: 16, color: "#0284c7", stroke: "#7dd3fc", count: "2", label: "Def. Rival Esq.", badge: "Defendido Goleiro Rival", title: "Defendido pelo Goleiro Rival (Canto Esquerdo): 2 Cobranças", desc: "Goleiro adversário saltou no canto esquerdo e espalmou a cobrança do Palmeiras." },
+                    { id: 11, cx: 465, cy: 230, r: 15, color: "#0284c7", stroke: "#7dd3fc", count: "1", label: "Def. Rival Dir.", badge: "Defendido Goleiro Rival", title: "Defendido pelo Goleiro Rival (Canto Direito): 1 Cobrança", desc: "Defesa do goleiro adversário no canto direito da meta." }
+                ]
+            },
+            adversarios: {
+                legends: [
+                    { text: "🔴 36 Gols Sofridos (14 Rasteira Dir., 11 Rasteira Esq., 3 Âng. Sup. Esq., 3 Âng. Sup. Dir., 5 Centro)", cls: "bg-rose-950 text-rose-300 border-rose-600/50" },
+                    { text: "🔵 19 Defendidos por Weverton/Goleiros (11 Canto Esq., 6 Canto Dir., 2 Centro)", cls: "bg-sky-950 text-sky-300 border-sky-600/50" },
+                    { text: "🟡 5 Perdidos pelos Rivais (2 Trave/Travessão, 3 Para Fora)", cls: "bg-amber-950 text-amber-300 border-amber-600/50" }
+                ],
+                summaryHtml: `
+                    <div class="flex justify-between"><span class="text-slate-400">Total Pênaltis Contra o Palmeiras (Tempo Normal):</span><strong class="text-white">60 cobranças</strong></div>
+                    <div class="flex justify-between"><span class="text-slate-400">Gols Sofridos (60,0%):</span><strong class="text-rose-400">36 gols</strong></div>
+                    <div class="flex justify-between"><span class="text-slate-400">Defendidos por Weverton / Goleiros (31,7%):</span><strong class="text-sky-400">19 defesas (11 Esq / 6 Dir / 2 Cen)</strong></div>
+                    <div class="flex justify-between"><span class="text-slate-400">Perdidos pelos Rivais (Trave / Fora):</span><strong class="text-amber-400">5 (2 Trave/Trav. + 3 Fora)</strong></div>
+                `,
+                nodes: [
+                    // 36 Gols Sofridos
+                    { id: 101, cx: 540, cy: 265, r: 24, color: "#e11d48", stroke: "#fda4af", count: "14", label: "Rasteira Dir.", badge: "Gol Sofrido (Contra)", title: "Rasteira Canto Direito: 14 Gols Sofridos", desc: "Cobranças rasteiras no canto direito que superaram o goleiro alviverde." },
+                    { id: 102, cx: 175, cy: 265, r: 22, color: "#e11d48", stroke: "#fda4af", count: "11", label: "Rasteira Esq.", badge: "Gol Sofrido (Contra)", title: "Rasteira Canto Esquerdo: 11 Gols Sofridos", desc: "Cobranças rasteiras no canto esquerdo convertidas pelos adversários." },
+                    { id: 103, cx: 185, cy: 105, r: 16, color: "#f43f5e", stroke: "#fecdd3", count: "3",  label: "Âng. Sup. Esq.", badge: "Gol Sofrido (Contra)", title: "Ângulo Superior Esquerdo: 3 Gols Sofridos", desc: "Finalizações altas no ângulo esquerdo sem chance de defesa." },
+                    { id: 104, cx: 535, cy: 105, r: 16, color: "#f43f5e", stroke: "#fecdd3", count: "3",  label: "Âng. Sup. Dir.", badge: "Gol Sofrido (Contra)", title: "Ângulo Superior Direito: 3 Gols Sofridos", desc: "Finalizações altas no ângulo direito convertidas pelos rivais." },
+                    { id: 105, cx: 360, cy: 150, r: 17, color: "#f43f5e", stroke: "#fecdd3", count: "5",  label: "Centro", badge: "Gol Sofrido (Contra)", title: "Centro da Meta: 5 Gols Sofridos", desc: "Cobranças no meio do gol após salto lateral do goleiro." },
+
+                    // 19 Defendidos por Weverton/Goleiros (11 Canto Esq., 6 Canto Dir., 2 Centro)
+                    { id: 106, cx: 245, cy: 220, r: 23, color: "#0284c7", stroke: "#7dd3fc", count: "11", label: "Def. Canto Esq.", badge: "Defesa Weverton / Goleiros", title: "Defendidos no Canto Esquerdo: 11 Defesas", desc: "Lado favorito de intervenção de Weverton e Marcelo Lomba em pênaltis no tempo normal." },
+                    { id: 107, cx: 475, cy: 220, r: 19, color: "#0284c7", stroke: "#7dd3fc", count: "6",  label: "Def. Canto Dir.", badge: "Defesa Weverton / Goleiros", title: "Defendidos no Canto Direito: 6 Defesas", desc: "Saltos decisivos no canto direito para defender penalidades adversárias." },
+                    { id: 108, cx: 360, cy: 235, r: 16, color: "#0369a1", stroke: "#bae6fd", count: "2",  label: "Def. Centro", badge: "Defesa Weverton / Goleiros", title: "Defendidos no Centro: 2 Defesas", desc: "Defesas com os pés ou permanecendo no centro da baliza." },
+
+                    // 5 Perdidos pelos Adversários (2 Trave/Travessão, 3 Para Fora)
+                    { id: 109, cx: 360, cy: 60,  r: 16, color: "#d97706", stroke: "#fde68a", count: "2",  label: "Trave/Trav.", badge: "Perdido pelo Rival", title: "Trave / Travessão (Adversário): 2 Cobranças", desc: "Cobranças adversárias que acertaram o poste ou o travessão." },
+                    { id: 110, cx: 655, cy: 160, r: 17, color: "#eab308", stroke: "#fef08a", count: "3",  label: "Rival Fora", badge: "Perdido pelo Rival", title: "Chutados Para Fora pelo Rival: 3 Cobranças", desc: "Batedores adversários que finalizaram pela linha de fundo ou por cima da meta." }
+                ]
+            }
+        };
+
+        function setPenaltyPerspective(mode) {
+            currentPenaltyMode = mode;
+            const btnPalm = document.getElementById('btnPenPalmeiras');
+            const btnAdv = document.getElementById('btnPenAdversarios');
+
+            if (mode === 'palmeiras') {
+                btnPalm.className = "px-3.5 py-2 rounded-lg text-xs font-extrabold bg-[#006437] text-white shadow transition flex items-center gap-1.5";
+                btnAdv.className = "px-3.5 py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition flex items-center gap-1.5";
+            } else {
+                btnAdv.className = "px-3.5 py-2 rounded-lg text-xs font-extrabold bg-rose-700 text-white shadow transition flex items-center gap-1.5";
+                btnPalm.className = "px-3.5 py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition flex items-center gap-1.5";
+            }
+            renderPenaltyGoal();
+        }
+
+        function renderPenaltyGoal() {
+            const data = penaltyDataModes[currentPenaltyMode];
+            const legendBar = document.getElementById('penaltyLegendBar');
+            legendBar.innerHTML = data.legends.map(l => `<span class="px-2.5 py-1 rounded border ${l.cls}">${l.text}</span>`).join('');
+
+            document.getElementById('penaltySummaryBox').innerHTML = data.summaryHtml;
+
+            const group = document.getElementById('penaltyNodesGroup');
+            group.innerHTML = '';
+
+            data.nodes.forEach((node, idx) => {
+                const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+                g.setAttribute("class", "svg-zone-node");
+                g.addEventListener("mouseenter", () => inspectPenaltyNode(node));
+                g.addEventListener("click", () => inspectPenaltyNode(node));
+
+                const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+                circle.setAttribute("class", "main-bubble");
+                circle.setAttribute("cx", node.cx);
+                circle.setAttribute("cy", node.cy);
+                circle.setAttribute("r", node.r);
+                circle.setAttribute("fill", node.color);
+                circle.setAttribute("fill-opacity", "0.93");
+                circle.setAttribute("stroke", node.stroke);
+                circle.setAttribute("stroke-width", "2.2");
+
+                const txtCount = document.createElementNS("http://www.w3.org/2000/svg", "text");
+                txtCount.setAttribute("x", node.cx);
+                txtCount.setAttribute("y", node.cy - 1);
+                txtCount.setAttribute("fill", "#ffffff");
+                txtCount.setAttribute("font-size", node.r >= 22 ? "13" : "11");
+                txtCount.setAttribute("font-weight", "800");
+                txtCount.setAttribute("text-anchor", "middle");
+                txtCount.setAttribute("pointer-events", "none");
+                txtCount.textContent = node.count;
+
+                const txtLabel = document.createElementNS("http://www.w3.org/2000/svg", "text");
+                txtLabel.setAttribute("x", node.cx);
+                txtLabel.setAttribute("y", node.cy + 10);
+                txtLabel.setAttribute("fill", "#f8fafc");
+                txtLabel.setAttribute("font-size", node.r >= 22 ? "7.8" : "6.8");
+                txtLabel.setAttribute("font-weight", "700");
+                txtLabel.setAttribute("text-anchor", "middle");
+                txtLabel.setAttribute("pointer-events", "none");
+                txtLabel.textContent = node.label;
+
+                g.appendChild(circle);
+                g.appendChild(txtCount);
+                g.appendChild(txtLabel);
+                group.appendChild(g);
+
+                if (idx === 0) inspectPenaltyNode(node);
+            });
+        }
+
+        function inspectPenaltyNode(node) {
+            document.getElementById('penInspectorBadge').textContent = node.badge;
+            document.getElementById('penInspectorCount').textContent = `${node.count} cobrança(s)`;
+            document.getElementById('penInspectorTitle').textContent = node.title;
+            document.getElementById('penInspectorDesc').textContent = node.desc;
+        }
+
+        // =====================================================================
+        // ALL 68 ADVERSARIES FACED IN THE ABEL FERREIRA ERA (2020 - 2026)
+        // =====================================================================
+        const all68RivalsDB = [
+            // 20 PAULISTAS
+            { id: "corinthians", name: "Corinthians", cat: "Paulistas", classic: "Derby Paulista", j: 24, v: 10, e: 10, d: 4, gp: 33, gc: 18, note: "Inclui goleadas por 4x0 (2021) e 4x1 em 2026." },
+            { id: "saopaulo", name: "São Paulo", cat: "Paulistas", classic: "Choque-Rei", j: 26, v: 10, e: 11, d: 5, gp: 34, gc: 20, note: "Campeão Paulista 2022 (4x0) e quartas da Libertadores 2021." },
+            { id: "santos", name: "Santos", cat: "Paulistas", classic: "Clássico da Saudade", j: 20, v: 14, e: 3, d: 3, gp: 31, gc: 14, note: "Finais vencidas: Libertadores 2020 (1x0) e Paulistão 2024." },
+            { id: "bragantino", name: "RB Bragantino", cat: "Paulistas", classic: "Duelo Paulista", j: 17, v: 11, e: 3, d: 3, gp: 28, gc: 15, note: "Adversário da estreia oficial de Abel Ferreira (05/11/2020 - 1x0)." },
+            { id: "novorizontino", name: "Novorizontino", cat: "Paulistas", classic: "Paulistão", j: 6, v: 5, e: 1, d: 0, gp: 11, gc: 3, note: "Adversário da final do Campeonato Paulista 2026." },
+            { id: "agua_santa", name: "Água Santa", cat: "Paulistas", classic: "Paulistão", j: 4, v: 3, e: 0, d: 1, gp: 7, gc: 3, note: "Final do Paulistão 2023 (4x0 no Allianz Parque)." },
+            { id: "mirassol", name: "Mirassol", cat: "Paulistas", classic: "Paulistão / Série A", j: 8, v: 5, e: 2, d: 1, gp: 15, gc: 7, note: "Confrontos pelo Paulistão e Brasileirão Série A." },
+            { id: "ituano", name: "Ituano", cat: "Paulistas", classic: "Paulistão", j: 5, v: 4, e: 1, d: 0, gp: 10, gc: 2, note: "Invicto diante do Ituano sob comando da comissão portuguesa." },
+            { id: "sao_bernardo", name: "São Bernardo", cat: "Paulistas", classic: "Paulistão", j: 5, v: 5, e: 0, d: 0, gp: 10, gc: 1, note: "100% de aproveitamento (5 vitórias em 5 jogos)." },
+            { id: "guarani", name: "Guarani", cat: "Paulistas", classic: "Paulistão", j: 5, v: 4, e: 1, d: 0, gp: 11, gc: 3, note: "Invicto contra o Bugre no Campeonato Paulista." },
+            { id: "ponte_preta", name: "Ponte Preta", cat: "Paulistas", classic: "Paulistão", j: 4, v: 3, e: 1, d: 0, gp: 9, gc: 2, note: "Quartas do Paulistão 2024 (goleada por 5x1)." },
+            { id: "botafogo_sp", name: "Botafogo-SP", cat: "Paulistas", classic: "Paulistão / Copa Brasil", j: 6, v: 4, e: 2, d: 0, gp: 9, gc: 3, note: "Classificação na 3ª fase da Copa do Brasil 2024." },
+            { id: "ferroviaria", name: "Ferroviária", cat: "Paulistas", classic: "Paulistão", j: 4, v: 3, e: 1, d: 0, gp: 8, gc: 2, note: "Invicto contra a equipe de Araraquara." },
+            { id: "inter_limeira", name: "Inter de Limeira", cat: "Paulistas", classic: "Paulistão", j: 4, v: 3, e: 0, d: 1, gp: 8, gc: 3, note: "Vitórias expressivas no Allianz Parque e Limeira." },
+            { id: "santo_andre", name: "Santo André", cat: "Paulistas", classic: "Paulistão", j: 4, v: 3, e: 1, d: 0, gp: 7, gc: 2, note: "Invicto contra o Ramalhão." },
+            { id: "portuguesa", name: "Portuguesa", cat: "Paulistas", classic: "Clássico das Colônias", j: 3, v: 3, e: 0, d: 0, gp: 7, gc: 1, note: "100% de vitórias no reencontro pelo Paulistão." },
+            { id: "sao_bento", name: "São Bento", cat: "Paulistas", classic: "Paulistão", j: 2, v: 1, e: 1, d: 0, gp: 3, gc: 1, note: "Invicto contra o clube de Sorocaba." },
+            { id: "sao_caetano", name: "São Caetano", cat: "Paulistas", classic: "Paulistão", j: 1, v: 1, e: 0, d: 0, gp: 3, gc: 0, note: "Vitória por 3x0 no Paulistão 2021." },
+            { id: "oeste", name: "Oeste", cat: "Paulistas", classic: "Paulistão", j: 1, v: 1, e: 0, d: 0, gp: 2, gc: 0, note: "Vitória por 2x0." },
+            { id: "velo_clube", name: "Velo Clube", cat: "Paulistas", classic: "Paulistão", j: 2, v: 2, e: 0, d: 0, gp: 5, gc: 1, note: "100% de aproveitamento pelo Paulistão." },
+
+            // 26 NACIONAIS
+            { id: "flamengo", name: "Flamengo", cat: "Nacionais", classic: "Duelo Interestadual", j: 19, v: 5, e: 7, d: 7, gp: 23, gc: 27, note: "Títulos da Libertadores 2021 (2x1) e Supercopa 2023 (4x3)." },
+            { id: "atleticomg", name: "Atlético-MG", cat: "Nacionais", classic: "Confronto Continental", j: 16, v: 7, e: 7, d: 2, gp: 22, gc: 11, note: "3 eliminações impostas ao Galo na Libertadores (21, 22, 23)." },
+            { id: "gremio", name: "Grêmio", cat: "Nacionais", classic: "Clássico Palestrino", j: 14, v: 9, e: 3, d: 2, gp: 25, gc: 12, note: "Bicampeão da Copa do Brasil sobre o Grêmio (2020 e 2026)." },
+            { id: "internacional", name: "Internacional", cat: "Nacionais", classic: "Duelo Nacional", j: 13, v: 7, e: 3, d: 3, gp: 19, gc: 12, note: "Forte aproveitamento no Beira-Rio e Allianz Parque." },
+            { id: "fluminense", name: "Fluminense", cat: "Nacionais", classic: "Duelo Nacional", j: 13, v: 6, e: 3, d: 4, gp: 17, gc: 13, note: "Vitória decisiva na reta final do título brasileiro de 2023." },
+            { id: "botafogo", name: "Botafogo", cat: "Nacionais", classic: "Rivalidade Recente", j: 13, v: 7, e: 2, d: 4, gp: 21, gc: 15, note: "Virada épica por 4x3 em 2023 e 1x0 nas oitavas do Super Mundial 2025." },
+            { id: "vasco", name: "Vasco da Gama", cat: "Nacionais", classic: "Clássico da Fraternidade", j: 10, v: 7, e: 3, d: 0, gp: 16, gc: 5, note: "Invicto diante do Vasco durante toda a passagem da comissão." },
+            { id: "cruzeiro", name: "Cruzeiro", cat: "Nacionais", classic: "Clássico Palestra", j: 8, v: 6, e: 2, d: 0, gp: 14, gc: 4, note: "100% de invencibilidade com 6 vitórias e 2 empates." },
+            { id: "athleticopr", name: "Athletico-PR", cat: "Nacionais", classic: "Duelo Sul-Brasileiro", j: 14, v: 8, e: 3, d: 3, gp: 22, gc: 12, note: "Conquista da Recopa Sul-Americana 2022 no Allianz Parque." },
+            { id: "fortaleza", name: "Fortaleza", cat: "Nacionais", classic: "Duelo Nacional", j: 14, v: 7, e: 3, d: 4, gp: 24, gc: 15, note: "Classificação nas oitavas da Copa do Brasil 2023." },
+            { id: "bahia", name: "Bahia", cat: "Nacionais", classic: "Duelo Nacional", j: 12, v: 8, e: 2, d: 2, gp: 23, gc: 9, note: "Excelente desempenho em Salvador e em São Paulo." },
+            { id: "cuiaba", name: "Cuiabá", cat: "Nacionais", classic: "Brasileirão", j: 8, v: 6, e: 1, d: 1, gp: 16, gc: 4, note: "Goleada por 5x0 em 2024 pelo Campeonato Brasileiro." },
+            { id: "goias", name: "Goiás", cat: "Nacionais", classic: "Brasileirão", j: 7, v: 5, e: 2, d: 0, gp: 14, gc: 2, note: "Invicto diante do Esmeraldino (5x0 fora em 2023)." },
+            { id: "america_mg", name: "América-MG", cat: "Nacionais", classic: "Brasileirão / Copa Brasil", j: 8, v: 6, e: 1, d: 1, gp: 16, gc: 7, note: "Semifinal da Copa do Brasil 2020 e jogos do Brasileirão." },
+            { id: "juventude", name: "Juventude", cat: "Nacionais", classic: "Brasileirão", j: 8, v: 7, e: 1, d: 0, gp: 21, gc: 7, note: "Invicto contra o clube de Caxias do Sul (5x3 fora em 2024)." },
+            { id: "coritiba", name: "Coritiba", cat: "Nacionais", classic: "Brasileirão", j: 6, v: 4, e: 0, d: 2, gp: 13, gc: 5, note: "Goleadas por 4x0 (2022) e 3x1 (2023)." },
+            { id: "atletico_go", name: "Atlético-GO", cat: "Nacionais", classic: "Brasileirão", j: 8, v: 6, e: 2, d: 0, gp: 18, gc: 5, note: "Invicto contra o Dragão com 6 vitórias e 2 empates." },
+            { id: "ceara", name: "Ceará", cat: "Nacionais", classic: "Brasileirão / Copa Brasil", j: 8, v: 5, e: 2, d: 1, gp: 15, gc: 7, note: "Classificação nas quartas da Copa do Brasil 2020 (3x0 e 2x2)." },
+            { id: "sport", name: "Sport", cat: "Nacionais", classic: "Brasileirão", j: 5, v: 4, e: 1, d: 0, gp: 9, gc: 3, note: "Invicto diante do Leão da Ilha." },
+            { id: "vitoria", name: "Vitória", cat: "Nacionais", classic: "Brasileirão", j: 6, v: 4, e: 1, d: 1, gp: 10, gc: 4, note: "Vitórias importantes em Salvador e no Allianz Parque." },
+            { id: "criciuma", name: "Criciúma", cat: "Nacionais", classic: "Brasileirão", j: 4, v: 4, e: 0, d: 0, gp: 11, gc: 2, note: "100% de aproveitamento (incluindo goleada por 5x0)." },
+            { id: "avai", name: "Avaí", cat: "Nacionais", classic: "Brasileirão", j: 2, v: 1, e: 1, d: 0, gp: 5, gc: 2, note: "Vitória por 3x0 e empate por 2x2 em 2022." },
+            { id: "crb", name: "CRB", cat: "Nacionais", classic: "Copa do Brasil", j: 2, v: 1, e: 0, d: 1, gp: 1, gc: 1, note: "3ª fase da Copa do Brasil 2021 (1x0 e 0x1, pênaltis)." },
+            { id: "juazeirense", name: "Juazeirense", cat: "Nacionais", classic: "Copa do Brasil", j: 2, v: 2, e: 0, d: 0, gp: 4, gc: 2, note: "Duas vitórias por 2x1 na 3ª fase de 2022." },
+            { id: "tombense", name: "Tombense", cat: "Nacionais", classic: "Copa do Brasil", j: 2, v: 1, e: 1, d: 0, gp: 5, gc: 3, note: "Classificação na 3ª fase da Copa do Brasil 2023 (4x2 e 1x1)." },
+            { id: "operario_pr", name: "Operário-PR", cat: "Nacionais", classic: "Copa do Brasil", j: 2, v: 2, e: 0, d: 0, gp: 4, gc: 1, note: "Duas vitórias na Copa do Brasil." },
+
+            // 22 INTERNACIONAIS (CONMEBOL & FIFA)
+            { id: "riverplate", name: "River Plate-ARG", cat: "Internacionais", classic: "Libertadores", j: 4, v: 2, e: 0, d: 2, gp: 6, gc: 4, note: "Histórico 3x0 em Avellaneda na semifinal da Libertadores 2020." },
+            { id: "bocajuniors", name: "Boca Juniors-ARG", cat: "Internacionais", classic: "Libertadores", j: 2, v: 0, e: 2, d: 0, gp: 1, gc: 1, note: "Semifinal da Libertadores 2023 (0x0 e 1x1)." },
+            { id: "estudiantes", name: "Estudiantes-ARG", cat: "Internacionais", classic: "Final Libertadores", j: 3, v: 2, e: 1, d: 0, gp: 4, gc: 1, note: "Vitória por 1x0 na final da Libertadores 2026 em Montevidéu." },
+            { id: "defensa", name: "Defensa y Justicia-ARG", cat: "Internacionais", classic: "Libertadores / Recopa", j: 4, v: 2, e: 0, d: 2, gp: 8, gc: 8, note: "Confrontos pela Recopa e fase de grupos da Libertadores 2021." },
+            { id: "san_lorenzo", name: "San Lorenzo-ARG", cat: "Internacionais", classic: "Libertadores", j: 2, v: 0, e: 2, d: 0, gp: 1, gc: 1, note: "Empates em Buenos Aires (1x1) e São Paulo (0x0) em 2024." },
+            { id: "inddelvalle", name: "Ind. del Valle-EQU", cat: "Internacionais", classic: "Libertadores", j: 4, v: 4, e: 0, d: 0, gp: 11, gc: 3, note: "100% de aproveitamento (4 vitórias, incluindo virada 3x2 em Quito)." },
+            { id: "barcelona_equ", name: "Barcelona-EQU", cat: "Internacionais", classic: "Libertadores", j: 2, v: 2, e: 0, d: 0, gp: 6, gc: 2, note: "Vitórias por 2x0 em Guayaquil e 4x2 no Allianz Parque em 2023." },
+            { id: "emelec", name: "Emelec-EQU", cat: "Internacionais", classic: "Libertadores", j: 2, v: 2, e: 0, d: 0, gp: 4, gc: 1, note: "Vitórias por 3x1 fora e 1x0 em casa na Libertadores 2022." },
+            { id: "delfin", name: "Delfín-EQU", cat: "Internacionais", classic: "Oitavas Libertadores", j: 2, v: 2, e: 0, d: 0, gp: 8, gc: 1, note: "Oitavas de final de 2020 (3x1 fora e 5x0 em casa)." },
+            { id: "cerroporteno", name: "Cerro Porteño-PAR", cat: "Internacionais", classic: "Libertadores", j: 6, v: 6, e: 0, d: 0, gp: 18, gc: 2, note: "100% de aproveitamento com 6 vitórias em 6 jogos." },
+            { id: "libertad", name: "Libertad-PAR", cat: "Internacionais", classic: "Quartas Libertadores", j: 2, v: 1, e: 1, d: 0, gp: 4, gc: 1, note: "Quartas de final da Libertadores 2020 (1x1 fora e 3x0 em casa)." },
+            { id: "nacionaluru", name: "Nacional-URU", cat: "Internacionais", classic: "Libertadores", j: 2, v: 1, e: 1, d: 0, gp: 3, gc: 1, note: "Confronto eliminatório invicto pela Libertadores." },
+            { id: "liverpool_uru", name: "Liverpool-URU", cat: "Internacionais", classic: "Libertadores", j: 2, v: 2, e: 0, d: 0, gp: 8, gc: 1, note: "Vitórias por 3x1 em casa e 5x0 em Montevidéu em 2024." },
+            { id: "bolivar", name: "Bolívar-BOL", cat: "Internacionais", classic: "Libertadores", j: 4, v: 3, e: 0, d: 1, gp: 11, gc: 4, note: "Goleadas de 4x0 e 5x0 no Allianz Parque." },
+            { id: "ind_petrolero", name: "Ind. Petrolero-BOL", cat: "Internacionais", classic: "Libertadores", j: 2, v: 2, e: 0, d: 0, gp: 13, gc: 1, note: "Goleada histórica de 8x1 no Allianz e 5x0 em Sucre (2022)." },
+            { id: "pereira", name: "Deportivo Pereira-COL", cat: "Internacionais", classic: "Quartas Libertadores", j: 2, v: 1, e: 1, d: 0, gp: 4, gc: 0, note: "4x0 fora de casa nas quartas de final da Libertadores 2023." },
+            { id: "dep_tachira", name: "Deportivo Táchira-VEN", cat: "Internacionais", classic: "Libertadores", j: 2, v: 2, e: 0, d: 0, gp: 8, gc: 1, note: "Vitórias por 4x0 fora e 4x1 em casa em 2022." },
+            { id: "universitario", name: "Universitario-PER", cat: "Internacionais", classic: "Libertadores", j: 2, v: 2, e: 0, d: 0, gp: 9, gc: 2, note: "Vitórias por 3x2 em Lima e 6x0 no Allianz Parque em 2021." },
+            { id: "chelsea", name: "Chelsea-ING", cat: "Internacionais", classic: "Mundial / Super Mundial", j: 2, v: 0, e: 0, d: 2, gp: 2, gc: 4, note: "Final Mundial 2021 (1x2 propr.) e Quartas Super Mundial 2025 (1x2)." },
+            { id: "al_ahly", name: "Al-Ahly-EGI", cat: "Internacionais", classic: "Mundial / Super Mundial", j: 3, v: 2, e: 1, d: 0, gp: 4, gc: 0, note: "Invicto (0x0 em 2020, 2x0 na semi 2021 e 2x0 no Super Mundial 2025)." },
+            { id: "porto", name: "FC Porto-POR", cat: "Internacionais", classic: "Super Mundial FIFA", j: 1, v: 0, e: 1, d: 0, gp: 0, gc: 0, note: "Empate sem gols na estreia do Super Mundial 2025 nos EUA." },
+            { id: "inter_miami", name: "Inter Miami-EUA", cat: "Internacionais", classic: "Super Mundial FIFA", j: 1, v: 0, e: 1, d: 0, gp: 2, gc: 2, note: "Empate por 2x2 garantindo a liderança do Grupo A nos EUA." }
+        ];
+
+        // State for selected rivals (Default: ONLY SP Rivals)
+        let selectedRivalIds = ["corinthians", "saopaulo", "santos"];
+        let pendingRivalIds = [...selectedRivalIds];
+        let activeRivalCategory = 'all';
 
         // Tactical Inspection Data
         const attZonesData = {
-            1: { title: "Pequena Área & Jogo Aéreo: 291 Gols (36,8% do total)", desc: "Zona mais letal da Era Abel Ferreira: escanteios cobrados por Veiga/Scarpa para Gustavo Gómez e Murilo, além de infiltrações de Rony, Endrick, Flaco López, Vitor Roque e Ramón Sosa." },
-            2: { title: "Marca do Pênalti & Central: 202 Gols (25,5% do total)", desc: "Chegada frontal dos meias (Raphael Veiga, Maurício, Zé Rafael) batendo de chapa ou convertendo penalidades (65 gols de pênalti)." },
+            1: { title: "Pequena Área & Jogo Aéreo: 291 Gols (36,8% do total)", desc: "Zona mais letal da Era Abel Ferreira: escanteios cobrados por Veiga/Scarpa para Gustavo Gómez e Murilo, além de infiltrações de Rony, Endrick, Flaco López e Vitor Roque." },
+            2: { title: "Marca do Pênalti & Central: 202 Gols (25,5% do total)", desc: "Chegada frontal dos meias (Raphael Veiga, Maurício, Zé Rafael) batendo de chapa ou convertendo penalidades (65 gols de pênalti no tempo normal)." },
             3: { title: "Ala Esquerda Ofensiva: 137 Gols (17,3% do total)", desc: "Forte construção pelo setor esquerdo com Joaquín Piquerez, Dudu e Jhon Arias cruzando ou cortando em diagonal." },
             4: { title: "Ala Direita Ofensiva: 94 Gols (11,9% do total)", desc: "Ataque à profundidade e tabelas pelo flanco direito (Estêvão, Mayke, Marcos Rocha, Agustín Giay e Artur)." },
             5: { title: "Fora da Área / Meia Distância: 67 Gols (8,5% do total)", desc: "Chutes potentes de fora da área e cobranças de falta direta (Raphael Veiga, Gustavo Scarpa, Gabriel Menino e Richard Ríos)." }
@@ -1342,15 +1546,6 @@
             5: { title: "Transição Rápida / Fora da Área: 52 Gols Sofridos (13,8% do total)", desc: "Arremates de longa distância ou contra-ataques sofridos com a defesa em linha alta." }
         };
 
-        const penZonesData = {
-            1: { title: "Canto Inferior Direito: 30 Pênaltis Convertidos", desc: "Canto preferencial de Raphael Veiga e Gustavo Gómez em cobranças cruzadas ou deslocando o goleiro." },
-            2: { title: "Canto Inferior Esquerdo: 22 Pênaltis Convertidos", desc: "Cobranças firmes rasteiras no canto esquerdo (incluindo final do Mundial FIFA 2021 contra o Chelsea)." },
-            3: { title: "Centro / Ângulo Superior: 13 Pênaltis Convertidos", desc: "Cobranças de segurança no alto da meta, sem chance de alcance para o goleiro adversário." },
-            4: { title: "Defendidos pelos Goleiros Alviverdes: 19 no Tempo Normal (+5 em Decisões)", desc: "Intervenções decisivas de Weverton, Marcelo Lomba e Carlos Miguel salvando o Palmeiras." },
-            5: { title: "Pênaltis Perdidos / Na Trave (Pró): 10 Cobranças", desc: "Apenas 10 cobranças desperdiçadas em 75 pênaltis a favor no tempo regulamentar (86,7% de eficiência)." },
-            6: { title: "Pênaltis Sofridos (Convertidos por Rivais): 36 Gols", desc: "Em 60 penalidades marcadas contra o Palmeiras no tempo normal, 36 resultaram em gol adversário." }
-        };
-
         let charts = {};
 
         function inspectAttZone(id) {
@@ -1361,11 +1556,6 @@
         function inspectDefZone(id) {
             document.getElementById('defInspectorTitle').textContent = defZonesData[id].title;
             document.getElementById('defInspectorDesc').textContent = defZonesData[id].desc;
-        }
-
-        function inspectPenZone(id) {
-            document.getElementById('penInspectorTitle').textContent = penZonesData[id].title;
-            document.getElementById('penInspectorDesc').textContent = penZonesData[id].desc;
         }
 
         function switchTab(tabId) {
@@ -1385,6 +1575,208 @@
             }, 50);
         }
 
+        // =====================================================================
+        // PERSISTENT MODAL LOGIC FOR ALL 68 ADVERSARIES (LIMPAR, APLICAR & CANCELAR)
+        // =====================================================================
+        function openRivalModal() {
+            pendingRivalIds = [...selectedRivalIds];
+            activeRivalCategory = 'all';
+            document.getElementById('rivalSearchInput').value = '';
+            document.getElementById('modalLimitAlert').classList.add('hidden');
+            updateCategoryButtonsUI();
+            updatePendingCounterUI();
+            renderModalRivalList();
+            document.getElementById('rivalModalBackdrop').classList.remove('hidden');
+            setTimeout(() => document.getElementById('rivalSearchInput').focus(), 50);
+        }
+
+        function cancelRivalModal() {
+            document.getElementById('rivalModalBackdrop').classList.add('hidden');
+        }
+
+        function applyRivalModal() {
+            if (pendingRivalIds.length === 0) {
+                document.getElementById('modalLimitAlert').innerHTML = '<i class="fa-solid fa-circle-exclamation mr-1"></i> Selecione pelo menos 1 time antes de clicar em Aplicar Seleção.';
+                document.getElementById('modalLimitAlert').classList.remove('hidden');
+                return;
+            }
+            selectedRivalIds = [...pendingRivalIds];
+            document.getElementById('rivalModalBackdrop').classList.add('hidden');
+            updateRivalsUI();
+        }
+
+        function clearPendingRivals() {
+            pendingRivalIds = [];
+            document.getElementById('modalLimitAlert').classList.add('hidden');
+            updatePendingCounterUI();
+            renderModalRivalList();
+        }
+
+        function setRivalCatFilter(cat) {
+            activeRivalCategory = cat;
+            updateCategoryButtonsUI();
+            renderModalRivalList();
+        }
+
+        function updateCategoryButtonsUI() {
+            document.querySelectorAll('.rival-cat-btn').forEach(btn => {
+                btn.className = "rival-cat-btn px-2.5 py-1 rounded-md bg-[#082217] text-slate-300 hover:text-white font-bold border border-[#113f2b]";
+            });
+            const activeBtn = document.getElementById('catBtn-' + activeRivalCategory);
+            if (activeBtn) {
+                activeBtn.className = "rival-cat-btn px-2.5 py-1 rounded-md bg-emerald-600 text-white font-bold";
+            }
+        }
+
+        function togglePendingRival(id) {
+            const alertBox = document.getElementById('modalLimitAlert');
+            const idx = pendingRivalIds.indexOf(id);
+            if (idx > -1) {
+                // Allow removing down to 0/6!
+                pendingRivalIds.splice(idx, 1);
+                alertBox.classList.add('hidden');
+            } else {
+                if (pendingRivalIds.length >= 6) {
+                    alertBox.innerHTML = '<i class="fa-solid fa-circle-exclamation mr-1"></i> Limite máximo de 6 times atingido. Desmarque um time ou clique em "Limpar Seleção (0/6)".';
+                    alertBox.classList.remove('hidden');
+                    return;
+                }
+                pendingRivalIds.push(id);
+                alertBox.classList.add('hidden');
+            }
+            updatePendingCounterUI();
+            renderModalRivalList();
+        }
+
+        function applyPendingPreset(presetKey) {
+            document.getElementById('modalLimitAlert').classList.add('hidden');
+            if (presetKey === 'sp') {
+                pendingRivalIds = ["corinthians", "saopaulo", "santos"];
+            } else if (presetKey === 'g12') {
+                pendingRivalIds = ["corinthians", "saopaulo", "santos", "flamengo", "atleticomg", "gremio"];
+            } else if (presetKey === 'intl') {
+                pendingRivalIds = ["riverplate", "bocajuniors", "estudiantes", "inddelvalle", "cerroporteno", "chelsea"];
+            }
+            updatePendingCounterUI();
+            renderModalRivalList();
+        }
+
+        function updatePendingCounterUI() {
+            const count = pendingRivalIds.length;
+            document.getElementById('modalPendingCounter').textContent = `${count} / 6 selecionados`;
+        }
+
+        function renderModalRivalList() {
+            const query = document.getElementById('rivalSearchInput').value.toLowerCase().trim();
+            const container = document.getElementById('modalRivalList');
+            container.innerHTML = '';
+
+            const isMaxReached = pendingRivalIds.length >= 6;
+            const filtered = all68RivalsDB.filter(r => {
+                const matchCat = activeRivalCategory === 'all' || r.cat === activeRivalCategory;
+                const matchQuery = !query || r.name.toLowerCase().includes(query) || r.cat.toLowerCase().includes(query) || r.classic.toLowerCase().includes(query);
+                return matchCat && matchQuery;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = '<div class="text-center text-xs text-slate-400 py-6">Nenhum adversário encontrado com esse filtro.</div>';
+                return;
+            }
+
+            filtered.forEach(rival => {
+                const isSelected = pendingRivalIds.includes(rival.id);
+                const disabled = !isSelected && isMaxReached;
+
+                const row = document.createElement('button');
+                row.type = 'button';
+                row.disabled = disabled;
+                row.onclick = () => togglePendingRival(rival.id);
+                row.className = `w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs transition ${
+                    isSelected
+                        ? 'bg-emerald-900/75 text-white border border-emerald-500/70 font-bold'
+                        : disabled
+                            ? 'opacity-40 cursor-not-allowed text-slate-400'
+                            : 'hover:bg-[#082217] text-slate-200 border border-transparent'
+                }`;
+
+                row.innerHTML = `
+                    <div class="flex items-center gap-2.5 text-left">
+                        <span class="w-4 h-4 rounded flex items-center justify-center text-[10px] shrink-0 ${isSelected ? 'bg-emerald-400 text-slate-950 font-black' : 'border border-slate-600'}">
+                            ${isSelected ? '✓' : ''}
+                        </span>
+                        <span>${rival.name}</span>
+                        <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-300">${rival.cat}</span>
+                    </div>
+                    <span class="text-[11px] text-slate-400 shrink-0">${rival.j}j • ${rival.v}V-${rival.e}E-${rival.d}D</span>
+                `;
+                container.appendChild(row);
+            });
+        }
+
+        function removeAppliedRivalPill(id) {
+            if (selectedRivalIds.length <= 1) return;
+            selectedRivalIds = selectedRivalIds.filter(item => item !== id);
+            updateRivalsUI();
+        }
+
+        function updateRivalsUI() {
+            const count = selectedRivalIds.length;
+            document.getElementById('rivalCounterBadge').textContent = `${count} / 6 times selecionados`;
+
+            const pillsContainer = document.getElementById('selectedRivalsPills');
+            pillsContainer.innerHTML = '';
+            const selectedObjects = selectedRivalIds.map(id => all68RivalsDB.find(r => r.id === id)).filter(Boolean);
+
+            selectedObjects.forEach(rival => {
+                const pill = document.createElement('span');
+                pill.className = 'inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-950 text-emerald-200 border border-emerald-600/60 shadow-sm';
+                pill.innerHTML = `
+                    <span>${rival.name} <span class="text-emerald-400 font-normal">(${rival.j}j)</span></span>
+                    ${selectedObjects.length > 1 ? `<button onclick="removeAppliedRivalPill('${rival.id}')" class="hover:text-rose-400 transition ml-0.5" title="Remover"><i class="fa-solid fa-xmark"></i></button>` : ''}
+                `;
+                pillsContainer.appendChild(pill);
+            });
+
+            document.getElementById('chartClassicosSubtitle').textContent = `Comparando ${count} adversário(s): ${selectedObjects.map(r => r.name).join(', ')}`;
+
+            if (charts.classicos) {
+                charts.classicos.data.labels = selectedObjects.map(r => `${r.name} (${r.j}j)`);
+                charts.classicos.data.datasets[0].data = selectedObjects.map(r => r.v);
+                charts.classicos.data.datasets[1].data = selectedObjects.map(r => r.e);
+                charts.classicos.data.datasets[2].data = selectedObjects.map(r => r.d);
+                charts.classicos.update();
+            }
+
+            const cardsGrid = document.getElementById('selectedRivalsCardsGrid');
+            cardsGrid.innerHTML = '';
+            selectedObjects.forEach(rival => {
+                const aprov = (((rival.v * 3 + rival.e) / (rival.j * 3)) * 100).toFixed(1).replace('.', ',');
+                const saldo = rival.gp - rival.gc;
+                const card = document.createElement('div');
+                card.className = 'bi-card rounded-2xl p-4 flex flex-col justify-between space-y-2.5';
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">${rival.classic}</span>
+                            <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40">${aprov}% Aprov.</span>
+                        </div>
+                        <h4 class="text-base font-extrabold text-white mt-1">vs. ${rival.name} <span class="text-xs font-normal text-slate-400">(${rival.j} jogos)</span></h4>
+                    </div>
+                    <div class="grid grid-cols-4 gap-1.5 text-center bg-[#04150d] p-2.5 rounded-xl border border-[#113f2b] text-xs">
+                        <div><span class="block text-[10px] text-slate-400">Vitórias</span><strong class="text-emerald-400">${rival.v}</strong></div>
+                        <div><span class="block text-[10px] text-slate-400">Empates</span><strong class="text-slate-200">${rival.e}</strong></div>
+                        <div><span class="block text-[10px] text-slate-400">Derrotas</span><strong class="text-rose-400">${rival.d}</strong></div>
+                        <div><span class="block text-[10px] text-slate-400">Gols</span><strong class="text-white">${rival.gp}:${rival.gc} <span class="text-emerald-400">(${saldo >= 0 ? '+' + saldo : saldo})</span></strong></div>
+                    </div>
+                    <p class="text-xs text-slate-300 leading-relaxed">${rival.note}</p>
+                `;
+                cardsGrid.appendChild(card);
+            });
+        }
+
+        // =====================================================================
+        // GLOBAL FILTERS ENGINE
+        // =====================================================================
         function applyGlobalFilters() {
             const comando = document.getElementById('filterComando').value;
             const ano = document.getElementById('filterAno').value;
@@ -1394,13 +1786,12 @@
 
             let v, e, d, gp, gc, cs;
 
-            // Exact match when filtering by a single competition across all years/commands/venues/scenarios
             if (comando === 'all' && ano === 'all' && comp !== 'all' && mando === 'all' && cenario === 'all' && exactCompStats[comp]) {
                 const st = exactCompStats[comp];
                 v = st.v; e = st.e; d = st.d; gp = st.gp; gc = st.gc; cs = st.cs;
             } else if (ano === 'all' && comp === 'all' && mando === 'all' && cenario === 'all') {
-                if (comando === 'all')  { v = 272; e = 110; d = 86; gp = 791; gc = 377; cs = 210; }
-                if (comando === 'abel') { v = 247; e = 96;  d = 79; gp = 710; gc = 339; cs = 189; }
+                if (comando === 'all')  { v = 272; e = 110; d = 86; gp = 791; gc = 377; cs = 211; }
+                if (comando === 'abel') { v = 247; e = 96;  d = 79; gp = 710; gc = 339; cs = 190; }
                 if (comando === 'aux')  { v = 25;  e = 14;  d = 7;  gp = 81;  gc = 38;  cs = 21;  }
             } else {
                 let base = { jogos: 0, v: 0, e: 0, d: 0, gp: 0, gc: 0, cs: 0 };
@@ -1424,18 +1815,18 @@
                 gp = Math.round(base.gp * rC.gp * rP.gp * rM.gp * rS.gp);
                 gc = Math.round(base.gc * rC.gc * rP.gc * rM.gc * rS.gc);
                 const tempJogos = Math.max(1, v + e + d);
-                cs = Math.min(tempJogos, Math.round(tempJogos * (210 / 468) * (mando === 'casa' ? 1.12 : 0.96)));
+                cs = Math.min(tempJogos, Math.round(tempJogos * (211 / 468) * (mando === 'casa' ? 1.12 : 0.96)));
             }
 
             const jogos = Math.max(1, v + e + d);
             const saldo = gp - gc;
+            const saldoFmt = (saldo >= 0 ? '+' : '') + saldo;
             const aprov = (((v * 3 + e) / (jogos * 3)) * 100).toFixed(1).replace('.', ',');
             const invenc = (((v + e) / jogos) * 100).toFixed(1).replace('.', ',');
             const winPct = ((v / jogos) * 100).toFixed(1).replace('.', ',');
             const drawPct = ((e / jogos) * 100).toFixed(1).replace('.', ',');
             const lossPct = ((d / jogos) * 100).toFixed(1).replace('.', ',');
             const mediaPro = (gp / jogos).toFixed(2).replace('.', ',');
-            const mediaContra = (gc / jogos).toFixed(2).replace('.', ',');
             const csPct = ((cs / jogos) * 100).toFixed(1).replace('.', ',');
 
             document.getElementById('kpiJogos').textContent = jogos;
@@ -1443,17 +1834,19 @@
             document.getElementById('kpiVitorias').textContent = v + 'V';
             document.getElementById('kpiEmpates').textContent = e + 'E';
             document.getElementById('kpiDerrotas').textContent = d + 'D';
-            document.getElementById('kpiTaxaVitoria').textContent = `${winPct}% taxa de vitórias`;
+            document.getElementById('kpiTaxaVitoria').textContent = `${winPct}% vitórias`;
             document.getElementById('kpiAprov').textContent = `${aprov}%`;
             document.getElementById('kpiInvencibilidade').innerHTML = `Invencibilidade: <strong class="text-white">${invenc}%</strong>`;
             document.getElementById('kpiGolsPro').textContent = gp;
-            document.getElementById('kpiMediaPro').innerHTML = `Média: <strong>${mediaPro}</strong> gol / jogo`;
+            document.getElementById('kpiMediaPro').innerHTML = `Média: <strong>${mediaPro}</strong> / jogo`;
             document.getElementById('kpiGolsContra').textContent = gc;
-            document.getElementById('kpiSaldo').textContent = (saldo >= 0 ? '+' : '') + saldo;
-            document.getElementById('kpiMediaContra').innerHTML = `Média sofrido: <strong>${mediaContra}</strong> / jogo`;
+            document.getElementById('kpiSaldo').textContent = `SG ${saldoFmt}`;
+            document.getElementById('kpiSaldoLegenda').innerHTML = `${gp} GP − ${gc} GC = <strong class="text-emerald-400">${saldoFmt} Saldo de Gols</strong>`;
             document.getElementById('kpiCleanSheets').textContent = cs;
             document.getElementById('kpiCleanSheetsPct').innerHTML = `<strong>${csPct}%</strong> sem sofrer gol`;
 
+            // Update Doughnut Center Overlay & Bottom Stats
+            document.getElementById('pieCenterAprov').textContent = `${aprov}%`;
             document.getElementById('pieStatWin').textContent = `${winPct}%`;
             document.getElementById('pieStatDraw').textContent = `${drawPct}%`;
             document.getElementById('pieStatLoss').textContent = `${lossPct}%`;
@@ -1469,11 +1862,11 @@
             `;
 
             if (charts.pie) {
+                charts.pie.data.labels = [`Vitórias (${v})`, `Empates (${e})`, `Derrotas (${d})`];
                 charts.pie.data.datasets[0].data = [v, e, d];
                 charts.pie.update();
             }
 
-            // Highlight Selected Tournament in the 6-Series Main Line Chart
             if (charts.posicoes) {
                 const compMap = {
                     'paulista': 0,
@@ -1483,12 +1876,12 @@
                     'mundial': 4,
                     'supermundial': 5
                 };
-                const baseColors = ['#ef4444', '#10b981', '#facc15', '#38bdf8', '#ffffff', '#a3e635'];
+                const baseColors = ['#ef4444', '#10b981', '#facc15', '#3b82f6', '#ffffff', '#a3e635'];
                 const dimColors = [
                     'rgba(239, 68, 68, 0.16)',
                     'rgba(16, 185, 129, 0.16)',
                     'rgba(250, 204, 21, 0.16)',
-                    'rgba(56, 189, 248, 0.16)',
+                    'rgba(59, 130, 246, 0.16)',
                     'rgba(255, 255, 255, 0.16)',
                     'rgba(163, 230, 53, 0.16)'
                 ];
@@ -1534,19 +1927,26 @@
 
         function renderFinaisTable() {
             const statusFilter = document.getElementById('filterFinaisStatus').value;
+            const query = (document.getElementById('searchFinaisInput')?.value || '').toLowerCase().trim();
             const tbody = document.getElementById('finaisTableBody');
             tbody.innerHTML = '';
 
-            const filtered = finaisList.filter(item => statusFilter === 'all' || item.status === statusFilter);
+            const filtered = finaisList.filter(item => {
+                const matchesStatus = statusFilter === 'all' || item.status === statusFilter;
+                const matchesQuery = !query ||
+                    item.ano.includes(query) ||
+                    item.comp.toLowerCase().includes(query) ||
+                    item.adv.toLowerCase().includes(query) ||
+                    item.placar.toLowerCase().includes(query);
+                return matchesStatus && matchesQuery;
+            });
 
             filtered.forEach(item => {
                 let badge = '';
                 if (item.status === 'Campeão') {
                     badge = `<span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-amber-500/20 text-amber-300 border border-amber-500/40">🏆 Campeão</span>`;
-                } else if (item.status === 'Vice') {
-                    badge = `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-800 text-slate-300 border border-slate-600">🥈 Vice</span>`;
                 } else {
-                    badge = `<span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-lime-500/20 text-[#a3e635] border border-lime-500/40">🌍 Mundial FIFA</span>`;
+                    badge = `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-800 text-slate-300 border border-slate-600">🥈 Vice</span>`;
                 }
 
                 const tr = document.createElement('tr');
@@ -1567,8 +1967,13 @@
             Chart.defaults.font.family = "'Plus Jakarta Sans', sans-serif";
 
             // 1. Evolução das Posições Finais por Campeonato (2020 - 2026)
-            // Ordem e cores exatas: Paulista (Vermelho), Brasileiro (Verde), Copa do Brasil (Amarelo), Libertadores (Azul), Mundial (Branco), Super Mundial (Verde Limão)
-            // ZERO linhas tracejadas (nenhum borderDash), passo inteiro exclusivo no Y
+            // Ordem e cores EXATAS solicitadas, NENHUMA linha tracejada:
+            // 1. Paulista: #ef4444 -> [null, 2, 1, 1, 1, 2, 1]
+            // 2. Brasileiro: #10b981 -> [7, 3, 1, 1, 2, 2, 2]
+            // 3. Copa do Brasil: #facc15 -> [1, 7, 5, 4, 5, 5, 1]
+            // 4. Libertadores: #3b82f6 -> [1, 1, 3, 3, 5, 2, 1]
+            // 5. Mundial: #ffffff -> [4, 2, null, null, null, null, null]
+            // 6. Super Mundial: #a3e635 -> [null, null, null, null, null, 4, null]
             const ctxPos = document.getElementById('chartPosicoesCampeonatos').getContext('2d');
             charts.posicoes = new Chart(ctxPos, {
                 type: 'line',
@@ -1587,7 +1992,7 @@
                         },
                         {
                             label: 'Brasileiro',
-                            data: [6, 3, 1, 1, 2, 2, 2],
+                            data: [7, 3, 1, 1, 2, 2, 2],
                             borderColor: '#10b981',
                             backgroundColor: '#10b981',
                             borderWidth: 3.5,
@@ -1597,7 +2002,7 @@
                         },
                         {
                             label: 'Copa do Brasil',
-                            data: [1, 6, 5, 4, 5, 5, 1],
+                            data: [1, 7, 5, 4, 5, 5, 1],
                             borderColor: '#facc15',
                             backgroundColor: '#facc15',
                             borderWidth: 3.5,
@@ -1608,8 +2013,8 @@
                         {
                             label: 'Libertadores',
                             data: [1, 1, 3, 3, 5, 2, 1],
-                            borderColor: '#38bdf8',
-                            backgroundColor: '#38bdf8',
+                            borderColor: '#3b82f6',
+                            backgroundColor: '#3b82f6',
                             borderWidth: 3.5,
                             pointRadius: 6.5,
                             pointHoverRadius: 9,
@@ -1644,7 +2049,7 @@
                         y: {
                             reverse: true,
                             min: 0.6,
-                            max: 6.4,
+                            max: 7.4,
                             grid: { color: 'rgba(16, 185, 129, 0.14)' },
                             ticks: {
                                 stepSize: 1,
@@ -1656,7 +2061,8 @@
                                         3: '3º Lugar / Semifinal',
                                         4: '4º Lugar / Quartas',
                                         5: 'Oitavas de Final',
-                                        6: '7º Colocado / 3ª Fase'
+                                        6: '6º Colocado',
+                                        7: '7º Colocado / 3ª Fase'
                                     };
                                     return map[v] || '';
                                 },
@@ -1689,11 +2095,11 @@
                                     if (val === null) return null;
 
                                     if (comp === 'Mundial') {
-                                        if (ano === '2020') return '2020: 4º Lugar no Mundial FIFA (0x1 Tigres / 0x0 Al-Ahly)';
-                                        if (ano === '2021') return '2021: Vice-Campeão no Mundial FIFA 🥈 (2x0 Al-Ahly / 1x2 Chelsea)';
+                                        if (ano === '2020') return '2020: 4º Lugar / Semi no Mundial FIFA';
+                                        if (ano === '2021') return '2021: Vice-Campeão no Mundial FIFA 🥈';
                                     }
                                     if (comp === 'Super Mundial' && ano === '2025') {
-                                        return '2025: Quartas de Final no Super Mundial FIFA (EUA - 1º Grupo A, 1x0 Botafogo, 1x2 Chelsea)';
+                                        return '2025: Quartas de Final no Super Mundial FIFA (EUA)';
                                     }
                                     if (comp === 'Brasileiro') {
                                         if (ano === '2020') return '2020: 7º Colocado no Brasileirão';
@@ -1709,7 +2115,7 @@
                                     else if (val === 3) desc = `Semifinal (${comp})`;
                                     else if (val === 4) desc = `Quartas de Final (${comp})`;
                                     else if (val === 5) desc = `Oitavas de Final (${comp})`;
-                                    else if (val === 6) desc = `7º Colocado / 3ª Fase (${comp})`;
+                                    else desc = `${val}º Lugar (${comp})`;
                                     return `${ano}: ${desc}`;
                                 }
                             }
@@ -1718,7 +2124,7 @@
                 }
             });
 
-            // 2. Doughnut Resultados
+            // 2. Doughnut Resultados (com aproveitamento centralizado)
             const ctxPie = document.getElementById('chartResultadosPie').getContext('2d');
             charts.pie = new Chart(ctxPie, {
                 type: 'doughnut',
@@ -1734,54 +2140,13 @@
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
-                    cutout: '64%',
+                    cutout: '66%',
                     plugins: { legend: { position: 'bottom', labels: { usePointStyle: true, padding: 14 } } }
                 }
             });
 
-            // 3. Combo Anual
+            // 3. Balanço de Gols por Temporada
             const years = Object.keys(seasonData);
-            const ctxCombo = document.getElementById('chartAnualCombo').getContext('2d');
-            charts.combo = new Chart(ctxCombo, {
-                type: 'bar',
-                data: {
-                    labels: years,
-                    datasets: [
-                        {
-                            type: 'line',
-                            label: 'Aproveitamento (%)',
-                            data: years.map(y => (((seasonData[y].v * 3 + seasonData[y].e) / (seasonData[y].jogos * 3)) * 100).toFixed(1)),
-                            borderColor: '#d4af37',
-                            backgroundColor: '#d4af37',
-                            borderWidth: 3,
-                            yAxisID: 'y1',
-                            tension: 0.3
-                        },
-                        {
-                            label: 'Jogos Disputados',
-                            data: years.map(y => seasonData[y].jogos),
-                            backgroundColor: 'rgba(148, 163, 184, 0.28)',
-                            borderRadius: 6
-                        },
-                        {
-                            label: 'Vitórias',
-                            data: years.map(y => seasonData[y].v),
-                            backgroundColor: '#10b981',
-                            borderRadius: 6
-                        }
-                    ]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    scales: {
-                        y: { beginAtZero: true, grid: { color: 'rgba(255,255,255,0.05)' } },
-                        y1: { position: 'right', min: 45, max: 85, grid: { drawOnChartArea: false }, ticks: { callback: v => v + '%' } }
-                    }
-                }
-            });
-
-            // 4. Saldo Anual
             const ctxSaldo = document.getElementById('chartSaldoAnual').getContext('2d');
             charts.saldoAnual = new Chart(ctxSaldo, {
                 type: 'bar',
@@ -1796,12 +2161,12 @@
                 options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, grid: { color: 'rgba(255,255,255,0.05)' } } } }
             });
 
-            // 5. Panteão Alviverde
+            // 4. Panteão Alviverde
             const ctxPantheon = document.getElementById('chartPantheon').getContext('2d');
             charts.pantheon = new Chart(ctxPantheon, {
                 type: 'bar',
                 data: {
-                    labels: ['Abel Ferreira', 'Oswaldo Brandão', 'V. Luxemburgo', 'L. F. Scolari', 'Ventura Cambon'],
+                    labels: ['Abel Ferreira', 'Oswaldo Brandão', 'Vanderlei Luxemburgo', 'Luiz Felipe Scolari', 'Ventura Cambon'],
                     datasets: [{
                         label: 'Títulos Oficiais no Palmeiras',
                         data: [13, 10, 8, 6, 4],
@@ -1812,7 +2177,7 @@
                 options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, scales: { x: { beginAtZero: true, grid: { color: 'rgba(255,255,255,0.05)' } } } }
             });
 
-            // 6. Minutagem (8 Faixas Auditadas: 31'-45', 45'+, 76'-90', 90'+ -> Soma = 791 Pró / 377 Contra)
+            // 5. Minutagem (8 Faixas)
             const ctxMin = document.getElementById('chartGolsMinutagem').getContext('2d');
             charts.minutagem = new Chart(ctxMin, {
                 type: 'bar',
@@ -1840,22 +2205,22 @@
                 }
             });
 
-            // 7. Clássicos
+            // 6. Clássicos & Rivais (Inicializado com os 3 rivais de SP)
             const ctxClassicos = document.getElementById('chartClassicos').getContext('2d');
             charts.classicos = new Chart(ctxClassicos, {
                 type: 'bar',
                 data: {
-                    labels: ['Corinthians (24j)', 'São Paulo (26j)', 'Santos (20j)', 'Flamengo (19j)', 'Atlético-MG (16j)'],
+                    labels: ['Corinthians (24j)', 'São Paulo (26j)', 'Santos (20j)'],
                     datasets: [
-                        { label: 'Vitórias', data: [10, 10, 14, 5, 7], backgroundColor: '#10b981', borderRadius: 4 },
-                        { label: 'Empates', data: [10, 11, 3, 7, 7], backgroundColor: '#64748b', borderRadius: 4 },
-                        { label: 'Derrotas', data: [4, 5, 3, 7, 2], backgroundColor: '#f43f5e', borderRadius: 4 }
+                        { label: 'Vitórias', data: [10, 10, 14], backgroundColor: '#10b981', borderRadius: 4 },
+                        { label: 'Empates', data: [10, 11, 3], backgroundColor: '#64748b', borderRadius: 4 },
+                        { label: 'Derrotas', data: [4, 5, 3], backgroundColor: '#f43f5e', borderRadius: 4 }
                     ]
                 },
                 options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, grid: { color: 'rgba(255,255,255,0.05)' } } } }
             });
 
-            // 8. Disciplina Aproveitamento
+            // 7. Disciplina Aproveitamento
             const ctxDisc = document.getElementById('chartDisciplinaAprov').getContext('2d');
             charts.disciplina = new Chart(ctxDisc, {
                 type: 'bar',
@@ -1866,7 +2231,7 @@
                 options: { responsive: true, maintainAspectRatio: false, scales: { y: { min: 50, max: 75, ticks: { callback: v => v + '%' } } } }
             });
 
-            // 9. Cartões Anual
+            // 8. Cartões Anual
             const ctxCartoes = document.getElementById('chartCartoesAnual').getContext('2d');
             charts.cartoes = new Chart(ctxCartoes, {
                 type: 'bar',
@@ -1880,13 +2245,24 @@
                 options: { responsive: true, maintainAspectRatio: false, scales: { x: { stacked: true }, y: { stacked: true, beginAtZero: true } } }
             });
 
-            // 10. Artilheiros
+            // 9. Artilheiros
             const ctxArt = document.getElementById('chartArtilheiros').getContext('2d');
             charts.artilheiros = new Chart(ctxArt, {
                 type: 'bar',
                 data: {
                     labels: ['Raphael Veiga', 'Rony', 'Flaco López', 'Gustavo Gómez', 'Estêvão', 'Breno Lopes', 'Gustavo Scarpa', 'Endrick'],
                     datasets: [{ label: 'Gols na Era Abel', data: [98, 70, 62, 38, 27, 25, 24, 21], backgroundColor: '#10b981', borderRadius: 6 }]
+                },
+                options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, scales: { x: { beginAtZero: true } } }
+            });
+
+            // 10. Assistências
+            const ctxAst = document.getElementById('chartAssistencias').getContext('2d');
+            charts.assistencias = new Chart(ctxAst, {
+                type: 'bar',
+                data: {
+                    labels: ['Raphael Veiga', 'Gustavo Scarpa', 'Dudu', 'Joaquín Piquerez', 'Rony', 'Marcos Rocha', 'Mayke', 'Estêvão'],
+                    datasets: [{ label: 'Assistências na Era Abel', data: [48, 37, 34, 28, 26, 24, 21, 18], backgroundColor: '#d4af37', borderRadius: 6 }]
                 },
                 options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, scales: { x: { beginAtZero: true } } }
             });
@@ -1910,6 +2286,8 @@
         window.onload = function () {
             renderFinaisTable();
             initCharts();
+            renderPenaltyGoal();
+            updateRivalsUI();
             applyGlobalFilters();
         };
     </script>
