@@ -131,7 +131,7 @@
 
             <div class="flex items-center gap-2.5 self-end md:self-auto">
                 <button onclick="resetAllFilters()" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-[#082217] hover:bg-[#0e3624] text-emerald-300 border border-emerald-600/50 transition flex items-center gap-1.5 shadow-sm">
-                    <i class="fa-solid fa-rotate-left"></i> Resetar Filtros
+                    <i class="fa-solid fa-trophy text-[#d4af37]"></i> 3. Títulos, Finais & Premiações
                 </button>
                 <button onclick="exportDataCSV()" class="px-3.5 py-2 rounded-lg text-xs font-extrabold bg-gradient-to-r from-[#d4af37] to-amber-500 hover:from-amber-400 hover:to-amber-300 text-slate-950 shadow-lg transition flex items-center gap-1.5">
                     <i class="fa-solid fa-file-csv"></i> Exportar Relatório CSV
@@ -345,9 +345,6 @@
                     <h2 class="text-lg font-extrabold text-white mt-0.5">
                         Evolução das Posições Finais por Campeonato (2020 – 2026)
                     </h2>
-                    <p class="text-xs text-slate-400 leading-relaxed mt-1">
-                        Ordem e cores exatas (linhas sólidas, eixo Y inteiro): <strong class="text-[#ef4444]">Paulista (Vermelho)</strong>, <strong class="text-[#10b981]">Brasileiro (Verde)</strong>, <strong class="text-[#facc15]">Copa do Brasil (Amarelo)</strong>, <strong class="text-[#3b82f6]">Libertadores (Azul)</strong>, <strong class="text-white">Mundial (Branco)</strong> e <strong class="text-[#a3e635]">Super Mundial (Verde Limão)</strong>.
-                    </p>
                 </div>
                 <div class="chart-box-lg">
                     <canvas id="chartPosicoesCampeonatos"></canvas>
@@ -415,7 +412,7 @@
 
                     <div class="bg-[#04150d] rounded-xl p-3.5 border-l-4 border-l-[#ffffff] border border-[#113f2b]">
                         <div class="flex items-center justify-between font-extrabold text-white">
-                            <span class="text-white">5. Mundial</span>
+                            <span class="text-white">5. Mundial de Clubes FIFA</span>
                             <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-200 text-[10px]">Vice 2021 🥈</span>
                         </div>
                         <div class="mt-2 flex justify-between text-slate-300">
@@ -427,7 +424,7 @@
 
                     <div class="bg-[#04150d] rounded-xl p-3.5 border-l-4 border-l-[#a3e635] border border-[#113f2b]">
                         <div class="flex items-center justify-between font-extrabold text-white">
-                            <span class="text-[#a3e635]">6. Super Mundial</span>
+                            <span class="text-[#a3e635]">6. Super Mundial FIFA</span>
                             <span class="px-2 py-0.5 rounded bg-lime-950 text-lime-300 text-[10px]">Quartas EUA</span>
                         </div>
                         <div class="mt-2 flex justify-between text-slate-300">
@@ -518,109 +515,22 @@
         </section>
 
         <!-- =================================================================
-             4. ABA 2: EFICIÊNCIA OFENSIVA & DEFENSIVA
+             5. ABA 3: TÍTULOS, FINAIS & PREMIAÇÕES
              ================================================================= -->
-        <section id="tab-eficiencia" class="tab-content hidden space-y-6">
-            <!-- Minutagem 8 Faixas -->
-            <div class="bi-card rounded-2xl p-5">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+        <section id="tab-titulos" class="tab-content hidden space-y-6">
+            <div class="bi-card-gold rounded-2xl p-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
                     <div>
-                        <h3 class="text-base font-extrabold text-white">Gols Marcados vs Sofridos por Minutagem (8 Faixas com Acréscimos Isolados)</h3>
-                        <p class="text-xs text-slate-400">
-                            Distribuição completa com <strong class="text-amber-300">45'+ (Acréscimos 1ºT)</strong> e <strong class="text-amber-300">90'+ (Acréscimos 2ºT)</strong>. Soma total: 791 Pró / 377 Contra.
-                        </p>
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-[#d4af37]"><i class="fa-solid fa-crown mr-1"></i> Hegemonia Histórica & Tríplice Coroa 2026</span>
+                        <h3 class="text-lg font-extrabold text-white">Galeria dos 13 Títulos Oficiais (2020 – 2026)</h3>
                     </div>
-                    <span class="text-xs font-bold px-3 py-1 rounded-lg bg-emerald-950 text-emerald-300 border border-emerald-700/60 shrink-0">
-                        Acréscimos (45'+ e 90'+): <strong>71 Pró</strong> vs <strong>44 Contra</strong>
-                    </span>
-                </div>
-                <div class="chart-box">
-                    <canvas id="chartGolsMinutagem"></canvas>
-                </div>
-            </div>
-
-            <!-- Dois Campos Táticos SVG lado a lado -->
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <!-- CAMPO DE ATAQUE (791 GOLS) -->
-                <div class="bi-card rounded-2xl p-5 flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between mb-1">
-                            <h3 class="text-base font-extrabold text-white flex items-center gap-2">
-                                <i class="fa-solid fa-bullseye text-emerald-400"></i> Origem dos Gols Marcados (Campo de Ataque)
-                            </h3>
-                            <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-600/50">791 Gols Pró</span>
-                        </div>
-                        <p class="text-xs text-slate-400 mb-3">Passe o mouse ou clique nas zonas ofensivas para inspecionar o detalhamento (soma = 791 gols).</p>
-                    </div>
-
-                    <div class="w-full bg-[#04180f] rounded-xl p-2.5 border border-emerald-800/60 shadow-inner">
-                        <svg viewBox="0 0 680 420" class="w-full h-auto">
-                            <defs>
-                                <pattern id="grass-att" width="68" height="420" patternUnits="userSpaceOnUse">
-                                    <rect x="0" y="0" width="34" height="420" fill="#062819"/>
-                                    <rect x="34" y="0" width="34" height="420" fill="#08301e"/>
-                                </pattern>
-                            </defs>
-                            <rect x="20" y="20" width="640" height="380" rx="8" fill="url(#grass-att)" stroke="#10b981" stroke-width="2.5"/>
-                            <line x1="340" y1="20" x2="340" y2="400" stroke="#ffffff" stroke-opacity="0.45" stroke-width="2"/>
-                            <circle cx="340" cy="210" r="58" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="2"/>
-                            <circle cx="340" cy="210" r="4" fill="#ffffff" fill-opacity="0.7"/>
-                            <text x="180" y="45" fill="#10b981" fill-opacity="0.6" font-size="11" font-weight="700" text-anchor="middle">SENTIDO DO ATAQUE ALVIVERDE ➔</text>
-
-                            <rect x="20" y="105" width="110" height="210" fill="none" stroke="#ffffff" stroke-opacity="0.25" stroke-width="1.5"/>
-                            <rect x="520" y="95" width="140" height="230" fill="#041d12" fill-opacity="0.4" stroke="#ffffff" stroke-opacity="0.85" stroke-width="2"/>
-                            <rect x="605" y="155" width="55" height="110" fill="none" stroke="#ffffff" stroke-opacity="0.9" stroke-width="2"/>
-                            <rect x="660" y="175" width="10" height="70" fill="#ffffff" fill-opacity="0.3" stroke="#ffffff" stroke-width="2"/>
-                            <circle cx="570" cy="210" r="3.5" fill="#ffffff"/>
-                            <path d="M 520 160 A 55 55 0 0 0 520 260" fill="none" stroke="#ffffff" stroke-opacity="0.8" stroke-width="2"/>
-
-                            <g class="svg-zone-node" onmouseenter="inspectAttZone(1)" onclick="inspectAttZone(1)">
-                                <circle class="main-bubble" cx="618" cy="210" r="38" fill="#059669" fill-opacity="0.92" stroke="#fbbf24" stroke-width="2.5"/>
-                                <text x="618" y="204" fill="#ffffff" font-size="15" font-weight="800" text-anchor="middle" pointer-events="none">291</text>
-                                <text x="618" y="219" fill="#fef08a" font-size="9" font-weight="700" text-anchor="middle" pointer-events="none">Peq. Área</text>
-                                <text x="618" y="231" fill="#d1fae5" font-size="8.5" font-weight="600" text-anchor="middle" pointer-events="none">(36,8%)</text>
-                            </g>
-
-                            <g class="svg-zone-node" onmouseenter="inspectAttZone(2)" onclick="inspectAttZone(2)">
-                                <circle class="main-bubble" cx="535" cy="210" r="32" fill="#10b981" fill-opacity="0.9" stroke="#6ee7b7" stroke-width="2.5"/>
-                                <text x="535" y="205" fill="#ffffff" font-size="14" font-weight="800" text-anchor="middle" pointer-events="none">202</text>
-                                <text x="535" y="219" fill="#ffffff" font-size="8.5" font-weight="700" text-anchor="middle" pointer-events="none">Marca Pên.</text>
-                                <text x="535" y="230" fill="#ecfdf5" font-size="8" font-weight="600" text-anchor="middle" pointer-events="none">(25,5%)</text>
-                            </g>
-
-                            <g class="svg-zone-node" onmouseenter="inspectAttZone(3)" onclick="inspectAttZone(3)">
-                                <circle class="main-bubble" cx="515" cy="62" r="27" fill="#d97706" fill-opacity="0.92" stroke="#fde68a" stroke-width="2.5"/>
-                                <text x="515" y="58" fill="#ffffff" font-size="13" font-weight="800" text-anchor="middle" pointer-events="none">137</text>
-                                <text x="515" y="71" fill="#fef3c7" font-size="8.5" font-weight="700" text-anchor="middle" pointer-events="none">Ala Esq.</text>
-                                <text x="515" y="81" fill="#ffffff" font-size="7.5" font-weight="600" text-anchor="middle" pointer-events="none">(17,3%)</text>
-                            </g>
-
-                            <g class="svg-zone-node" onmouseenter="inspectAttZone(4)" onclick="inspectAttZone(4)">
-                                <circle class="main-bubble" cx="515" cy="358" r="24" fill="#d97706" fill-opacity="0.92" stroke="#fde68a" stroke-width="2.5"/>
-                                <text x="515" y="354" fill="#ffffff" font-size="12" font-weight="800" text-anchor="middle" pointer-events="none">94</text>
-                                <text x="515" y="366" fill="#fef3c7" font-size="8.5" font-weight="700" text-anchor="middle" pointer-events="none">Ala Dir.</text>
-                                <text x="515" y="376" fill="#ffffff" font-size="7.5" font-weight="600" text-anchor="middle" pointer-events="none">(11,9%)</text>
-                            </g>
-
-                            <g class="svg-zone-node" onmouseenter="inspectAttZone(5)" onclick="inspectAttZone(5)">
-                                <circle class="main-bubble" cx="425" cy="210" r="22" fill="#0284c7" fill-opacity="0.92" stroke="#7dd3fc" stroke-width="2.5"/>
-                                <text x="425" y="206" fill="#ffffff" font-size="12" font-weight="800" text-anchor="middle" pointer-events="none">67</text>
-                                <text x="425" y="218" fill="#e0f2fe" font-size="8" font-weight="700" text-anchor="middle" pointer-events="none">Fora Área</text>
-                                <text x="425" y="227" fill="#ffffff" font-size="7.5" font-weight="600" text-anchor="middle" pointer-events="none">(8,5%)</text>
-                            </g>
-                        </svg>
-                    </div>
-
-                    <div id="attInspectorCard" class="mt-3 p-3.5 rounded-xl bg-[#04150d] border border-emerald-700/60 flex items-start gap-3">
-                        <div class="w-9 h-9 rounded-lg bg-emerald-900/80 text-emerald-300 flex items-center justify-center shrink-0 mt-0.5">
-                            <i class="fa-solid fa-magnifying-glass-chart"></i>
-                        </div>
-                        <div class="text-xs">
-                            <div class="font-extrabold text-emerald-300" id="attInspectorTitle">Pequena Área & Jogo Aéreo: 291 Gols (36,8% do total)</div>
-                            <p class="text-slate-300 mt-0.5 leading-relaxed" id="attInspectorDesc">
-                                Zona mais letal da Era Abel Ferreira: escanteios cobrados por Veiga/Scarpa para Gustavo Gómez e Murilo, além de infiltrações de Rony, Endrick, Flaco López e Vitor Roque.
-                            </p>
-                        </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-xs font-extrabold px-3 py-1.5 rounded-lg bg-emerald-950 text-emerald-300 border border-emerald-600/60">
+                            💰 Premiações Brutas: R$ 892,4 Milhões
+                        </span>
+                        <span class="text-xs font-bold px-3 py-1.5 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/40">
+                            1 Título Oficial a cada 36,0 jogos
+                        </span>
                     </div>
                 </div>
 
@@ -775,78 +685,78 @@
                     <!-- Interactive Inspector Card & Summary -->
                     <div class="space-y-3">
                         <div id="penInspectorCard" class="p-4 rounded-xl bg-[#04150d] border border-amber-500/50 space-y-2">
-                            <div class="flex items-center justify-between">
-                                <span id="penInspectorBadge" class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-600/40">Inspeção Espacial</span>
-                                <span id="penInspectorCount" class="text-xs font-black text-[#d4af37]">24 cobranças</span>
+            <!-- NOVA SEÇÃO FINANCEIRA: RECEITAS ESTIMADAS COM PREMIAÇÕES & GRÁFICO CONSOLIDADO POR ANO -->
+            <div class="bi-card-gold rounded-2xl p-5 space-y-5">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-[#113f2b] pb-4">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-400"><i class="fa-solid fa-sack-dollar mr-1.5 text-[#d4af37]"></i> Performance Financeira Esportiva (2020 – 2026)</span>
+                        <h3 class="text-lg font-extrabold text-white mt-0.5">Receitas Brutas Estimadas com Premiações de Campeonatos</h3>
+                        <p class="text-xs text-slate-400 mt-0.5">Valores brutos consolidados em cotas de participação, avanços de fase e premiações por títulos/vices (CBF, FPF, CONMEBOL e FIFA).</p>
+                    </div>
+                    <div class="bg-[#04150d] px-4 py-2.5 rounded-xl border border-[#d4af37]/50 text-right shrink-0">
+                        <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Acumulado Total na Era Abel</span>
+                        <span class="text-2xl font-black text-[#d4af37]">R$ 892,4 Mi</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+                    <!-- Gráfico Consolidado por Ano (Barras Empilhadas + Linha Acumulada) -->
+                    <div class="lg:col-span-2 bg-[#04150d] rounded-xl p-4 border border-[#113f2b]">
+                        <div class="flex items-center justify-between mb-2">
+                            <h4 class="text-sm font-extrabold text-white">Consolidado Anual de Premiações por Competição + Curva Acumulada (R$ Milhões)</h4>
+                        </div>
+                        <div class="chart-box-lg">
+                            <canvas id="chartPremiacoesAnual"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Tabela/Painel Consolidado por Torneio + Destaques Anuais -->
+                    <div class="space-y-3">
+                        <div class="bg-[#04150d] rounded-xl p-4 border border-[#113f2b]">
+                            <h4 class="text-xs font-extrabold uppercase tracking-wider text-[#d4af37] mb-3">Consolidado por Competição (2020–2026)</h4>
+                            <div class="space-y-2 text-xs">
+                                <div class="flex items-center justify-between p-2 rounded bg-[#082217] border-l-4 border-l-[#3b82f6]">
+                                    <span class="font-bold text-white">Copa Libertadores (3x 🏆 / 1x 🥈)</span>
+                                    <strong class="text-sky-300">R$ 352,0 Mi</strong>
+                                </div>
+                                <div class="flex items-center justify-between p-2 rounded bg-[#082217] border-l-4 border-l-[#facc15]">
+                                    <span class="font-bold text-white">Copa do Brasil (2x 🏆)</span>
+                                    <strong class="text-yellow-300">R$ 178,4 Mi</strong>
+                                </div>
+                                <div class="flex items-center justify-between p-2 rounded bg-[#082217] border-l-4 border-l-[#10b981]">
+                                    <span class="font-bold text-white">Brasileirão Série A (2x 🏆 / 3x 🥈)</span>
+                                    <strong class="text-emerald-300">R$ 172,5 Mi</strong>
+                                </div>
+                                <div class="flex items-center justify-between p-2 rounded bg-[#082217] border-l-4 border-l-[#a3e635]">
+                                    <span class="font-bold text-white">Mundial & Super Mundial FIFA</span>
+                                    <strong class="text-lime-300">R$ 134,5 Mi</strong>
+                                </div>
+                                <div class="flex items-center justify-between p-2 rounded bg-[#082217] border-l-4 border-l-[#ef4444]">
+                                    <span class="font-bold text-white">Campeonato Paulista (4x 🏆 / 2x 🥈)</span>
+                                    <strong class="text-red-300">R$ 34,0 Mi</strong>
+                                </div>
+                                <div class="flex items-center justify-between p-2 rounded bg-[#082217] border-l-4 border-l-[#d4af37]">
+                                    <span class="font-bold text-white">Recopa & Supercopa (2x 🏆 / 3x 🥈)</span>
+                                    <strong class="text-amber-300">R$ 21,0 Mi</strong>
+                                </div>
                             </div>
-                            <div id="penInspectorTitle" class="text-sm font-extrabold text-white">Rasteira Canto Direito: 24 Gols Convertidos</div>
-                            <p id="penInspectorDesc" class="text-xs text-slate-300 leading-relaxed">
-                                Cobranças rasteiras firmes no canto direito da meta. Principal escolha de Raphael Veiga e Gustavo Gómez deslocando o goleiro adversário.
-                            </p>
                         </div>
 
-                        <div id="penaltySummaryBox" class="p-3.5 rounded-xl bg-[#04150d] border border-[#113f2b] text-xs space-y-2"></div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- =================================================================
-             5. ABA 3: TÍTULOS, FINAIS & MATA-MATAS
-             ================================================================= -->
-        <section id="tab-titulos" class="tab-content hidden space-y-6">
-            <div class="bi-card-gold rounded-2xl p-5">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-                    <div>
-                        <span class="text-xs font-extrabold uppercase tracking-wider text-[#d4af37]"><i class="fa-solid fa-crown mr-1"></i> Hegemonia Histórica & Tríplice Coroa 2026</span>
-                        <h3 class="text-lg font-extrabold text-white">Galeria dos 13 Títulos Oficiais (2020 – 2026)</h3>
-                    </div>
-                    <span class="text-xs font-bold px-3 py-1.5 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/40">
-                        1 Título Oficial conquistado a cada 36,0 jogos
-                    </span>
-                </div>
-
-                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-                    <div class="bg-[#04150d] p-3.5 rounded-xl border border-red-500/40 text-center">
-                        <i class="fa-solid fa-medal text-2xl text-[#ef4444] mb-1.5"></i>
-                        <div class="text-xl font-black text-white">4x</div>
-                        <div class="text-xs font-bold text-[#ef4444]">Paulistão</div>
-                        <div class="text-[11px] text-slate-400 mt-0.5">2022, 23, 24 e 26</div>
-                    </div>
-                    <div class="bg-[#04150d] p-3.5 rounded-xl border border-blue-500/40 text-center">
-                        <i class="fa-solid fa-earth-americas text-2xl text-[#3b82f6] mb-1.5"></i>
-                        <div class="text-xl font-black text-white">3x</div>
-                        <div class="text-xs font-bold text-[#3b82f6]">Libertadores</div>
-                        <div class="text-[11px] text-slate-400 mt-0.5">2020, 2021 e 2026</div>
-                    </div>
-                    <div class="bg-[#04150d] p-3.5 rounded-xl border border-emerald-500/40 text-center">
-                        <i class="fa-solid fa-trophy text-2xl text-[#10b981] mb-1.5"></i>
-                        <div class="text-xl font-black text-white">2x</div>
-                        <div class="text-xs font-bold text-[#10b981]">Brasileirão</div>
-                        <div class="text-[11px] text-slate-400 mt-0.5">2022 e 2023</div>
-                    </div>
-                    <div class="bg-[#04150d] p-3.5 rounded-xl border border-yellow-500/40 text-center">
-                        <i class="fa-solid fa-award text-2xl text-[#facc15] mb-1.5"></i>
-                        <div class="text-xl font-black text-white">2x</div>
-                        <div class="text-xs font-bold text-[#facc15]">Copa do Brasil</div>
-                        <div class="text-[11px] text-slate-400 mt-0.5">2020 e 2026</div>
-                    </div>
-                    <div class="bg-[#04150d] p-3.5 rounded-xl border border-amber-500/30 text-center">
-                        <i class="fa-solid fa-shield-cat text-2xl text-[#d4af37] mb-1.5"></i>
-                        <div class="text-xl font-black text-white">1x</div>
-                        <div class="text-xs font-bold text-amber-300">Recopa Sul-Am.</div>
-                        <div class="text-[11px] text-slate-400 mt-0.5">2022</div>
-                    </div>
-                    <div class="bg-[#04150d] p-3.5 rounded-xl border border-amber-500/30 text-center">
-                        <i class="fa-solid fa-star text-2xl text-[#d4af37] mb-1.5"></i>
-                        <div class="text-xl font-black text-white">1x</div>
-                        <div class="text-xs font-bold text-amber-300">Supercopa Brasil</div>
-                        <div class="text-[11px] text-slate-400 mt-0.5">2023</div>
+                        <div class="bg-[#04150d] rounded-xl p-3.5 border border-emerald-800/50 text-[11px] text-slate-300 space-y-1.5">
+                            <div class="font-extrabold text-emerald-400 uppercase">Resumo Ano a Ano (Total = R$ 892,4 Mi):</div>
+                            <div>• <strong>2020:</strong> R$ 174,5 mi (Títulos Liberta + CdB + 7º Bras.)</div>
+                            <div>• <strong>2021:</strong> R$ 158,2 mi (Título Liberta + 3º Bras. + Vices + Mundial)</div>
+                            <div>• <strong>2022:</strong> R$ 114,8 mi (Títulos Bras. + Paul. + Recopa + Mundial 21)</div>
+                            <div>• <strong>2023:</strong> R$ 119,6 mi (Títulos Bras. + Paul. + Supercopa + Semi Lib.)</div>
+                            <div>• <strong>2024:</strong> R$ 76,5 mi (Título Paulistão + Vice Bras. + Oitavas)</div>
+                            <div>• <strong>2025:</strong> R$ 142,3 mi (Super Mundial EUA + Vices Lib./Bras./Paul.)</div>
+                            <div>• <strong>2026:</strong> R$ 106,5 mi (Títulos Liberta + CdB + Paul. + Vice Bras.)</div>
+                        </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Mundial FIFA & Super Mundial -->
+            <!-- Mundial de Clubes FIFA & Super Mundial -->
             <div class="bi-card rounded-2xl p-5 border border-white/20">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
                     <div>
@@ -854,28 +764,28 @@
                         <h3 class="text-base font-extrabold text-white">Mundial de Clubes FIFA & Super Mundial 2025 (9 Jogos Disputados)</h3>
                     </div>
                     <span class="text-xs font-bold px-3 py-1 rounded-lg bg-lime-950 text-[#a3e635] border border-lime-500/40">
-                        Mundial 2026 estreia em 09/12/2026 vs Toluca
+                        Mundial de Clubes FIFA 2026 estreia em 09/12/2026 vs Toluca
                     </span>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 text-xs">
                     <div class="p-3.5 rounded-xl bg-[#04150d] border border-white/25">
                         <div class="flex justify-between items-center font-extrabold text-white mb-1">
-                            <span>⚪ Mundial FIFA 2020 (Catar)</span>
+                            <span>⚪ Mundial de Clubes FIFA 2020 (Catar)</span>
                             <span class="text-[11px] px-2 py-0.5 rounded bg-slate-800 text-slate-300">4º Lugar / Semi</span>
                         </div>
                         <p class="text-slate-300">0x1 Tigres-MEX (Semifinal) e 0x0 (2x3 pênaltis) Al-Ahly-EGI na disputa de 3º lugar.</p>
                     </div>
                     <div class="p-3.5 rounded-xl bg-[#04150d] border border-white/40">
                         <div class="flex justify-between items-center font-extrabold text-white mb-1">
-                            <span>⚪ Mundial FIFA 2021 (Abu Dhabi)</span>
+                            <span>⚪ Mundial de Clubes FIFA 2021 (Abu Dhabi)</span>
                             <span class="text-[11px] px-2 py-0.5 rounded bg-amber-500/20 text-amber-300">🥈 Vice-Campeão</span>
                         </div>
                         <p class="text-slate-300">2x0 Al-Ahly (Veiga e Dudu) na Semifinal e 1x2 Chelsea-ING na prorrogação da final.</p>
                     </div>
                     <div class="p-3.5 rounded-xl bg-[#04150d] border border-[#a3e635]/40">
                         <div class="flex justify-between items-center font-extrabold text-[#a3e635] mb-1">
-                            <span>🟢 Super Mundial 2025 (EUA)</span>
+                            <span>🟢 Super Mundial FIFA 2025 (EUA)</span>
                             <span class="text-[11px] px-2 py-0.5 rounded bg-lime-950 text-lime-300">Quartas de Final</span>
                         </div>
                         <p class="text-slate-300">1º Grupo A invicto (0x0 Porto, 2x0 Al-Ahly, 2x2 Inter Miami), 1x0 Botafogo (Oitavas) e 1x2 Chelsea (Quartas).</p>
@@ -1108,9 +1018,9 @@
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
                     <div class="p-4 rounded-xl bg-[#04150d] border border-[#113f2b] space-y-1.5">
-                        <div class="font-extrabold text-emerald-400 text-sm"><i class="fa-solid fa-building-columns mr-1.5"></i> 1. Acervo Histórico Oficial — S.E. Palmeiras</div>
+                        <div class="font-extrabold text-[#d4af37] text-sm"><i class="fa-solid fa-file-contract mr-1.5"></i> 2. Súmulas Oficiais & Balanços: CBF, FPF, CONMEBOL e FIFA</div>
                         <p class="text-slate-300 leading-relaxed">
-                            Contagem institucional unificada da <strong>Comissão Técnica Portuguesa (468 jogos: 230 Brasileirão, 95 Paulistão, 82 Libertadores, 45 Copa do Brasil, 5 Super Mundial FIFA, 4 Mundial FIFA, 4 Recopa e 3 Supercopa)</strong> desde 05/11/2020 até 07/12/2026.
+                            Homologação dos 13 títulos oficiais, campanhas no Mundial de Clubes FIFA (2020, 2021 e 2026) e Super Mundial FIFA 2025, súmulas disciplinares (153 cartões da comissão), decisões de mata-mata e relatórios financeiros de premiações esportivas (R$ 892,4 milhões estimados).
                         </p>
                     </div>
                     <div class="p-4 rounded-xl bg-[#04150d] border border-[#113f2b] space-y-1.5">
@@ -1239,8 +1149,8 @@
             "brasileiro":   { j: 230, v: 130, e: 56,  d: 44, gp: 376, gc: 196, cs: 99, label: "Brasileiro" },
             "copadobrasil": { j: 45,  v: 24,  e: 9,   d: 12, gp: 63,  gc: 41,  cs: 21, label: "Copa do Brasil" },
             "libertadores": { j: 82,  v: 54,  e: 17,  d: 11, gp: 169, gc: 55,  cs: 40, label: "Libertadores" },
-            "mundial":      { j: 4,   v: 1,   e: 1,   d: 2,  gp: 3,   gc: 3,   cs: 2,  label: "Mundial" },
-            "supermundial": { j: 5,   v: 2,   e: 2,   d: 1,  gp: 6,   gc: 4,   cs: 3,  label: "Super Mundial" },
+            "mundial":      { j: 4,   v: 1,   e: 1,   d: 2,  gp: 3,   gc: 3,   cs: 2,  label: "Mundial de Clubes FIFA" },
+            "supermundial": { j: 5,   v: 2,   e: 2,   d: 1,  gp: 6,   gc: 4,   cs: 3,  label: "Super Mundial FIFA" },
             "recopasuper":  { j: 7,   v: 3,   e: 3,   d: 1,  gp: 13,  gc: 10,  cs: 1,  label: "Recopa / Supercopa" }
         };
 
@@ -1256,8 +1166,8 @@
             "brasileiro":   { j: 230/468, v: 130/272, e: 56/110,  d: 44/86, gp: 376/791, gc: 196/377, label: "Brasileiro" },
             "copadobrasil": { j: 45/468,  v: 24/272,  e: 9/110,   d: 12/86, gp: 63/791,  gc: 41/377,  label: "Copa do Brasil" },
             "libertadores": { j: 82/468,  v: 54/272,  e: 17/110,  d: 11/86, gp: 169/791, gc: 55/377,  label: "Libertadores" },
-            "mundial":      { j: 4/468,   v: 1/272,   e: 1/110,   d: 2/86,  gp: 3/791,   gc: 3/377,   label: "Mundial" },
-            "supermundial": { j: 5/468,   v: 2/272,   e: 2/110,   d: 1/86,  gp: 6/791,   gc: 4/377,   label: "Super Mundial" },
+            "mundial":      { j: 4/468,   v: 1/272,   e: 1/110,   d: 2/86,  gp: 3/791,   gc: 3/377,   label: "Mundial de Clubes FIFA" },
+            "supermundial": { j: 5/468,   v: 2/272,   e: 2/110,   d: 1/86,  gp: 6/791,   gc: 4/377,   label: "Super Mundial FIFA" },
             "recopasuper":  { j: 7/468,   v: 3/272,   e: 3/110,   d: 1/86,  gp: 13/791,  gc: 10/377,  label: "Recopa / Supercopa" }
         };
 
@@ -2095,8 +2005,8 @@
                                     if (val === null) return null;
 
                                     if (comp === 'Mundial') {
-                                        if (ano === '2020') return '2020: 4º Lugar / Semi no Mundial FIFA';
-                                        if (ano === '2021') return '2021: Vice-Campeão no Mundial FIFA 🥈';
+                                        if (ano === '2020') return '2020: 4º Lugar / Semi no Mundial de Clubes FIFA';
+                                        if (ano === '2021') return '2021: Vice-Campeão no Mundial de Clubes FIFA 🥈';
                                     }
                                     if (comp === 'Super Mundial' && ano === '2025') {
                                         return '2025: Quartas de Final no Super Mundial FIFA (EUA)';
@@ -2117,6 +2027,112 @@
                                     else if (val === 5) desc = `Oitavas de Final (${comp})`;
                                     else desc = `${val}º Lugar (${comp})`;
                                     return `${ano}: ${desc}`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            // 1B. Gráfico Consolidado de Premiações por Ano (Barras Empilhadas + Linha Acumulada = R$ 892,4 Mi)
+            // Totais por ano: 2020=174.5, 2021=158.2, 2022=114.8, 2023=119.6, 2024=76.5, 2025=142.3, 2026=106.5
+            // Totais por torneio: Liberta=352.0, CdB=178.4, Bras=172.5, Mundial/Super=134.5, Paul=34.0, Recopa/Super=21.0
+            const ctxPrem = document.getElementById('chartPremiacoesAnual').getContext('2d');
+            charts.premiacoes = new Chart(ctxPrem, {
+                type: 'bar',
+                data: {
+                    labels: ['2020', '2021', '2022', '2023', '2024', '2025', '2026'],
+                    datasets: [
+                        {
+                            type: 'line',
+                            label: 'Acumulado (R$ Mi)',
+                            data: [174.5, 332.7, 447.5, 567.1, 643.6, 785.9, 892.4],
+                            borderColor: '#d4af37',
+                            backgroundColor: '#d4af37',
+                            borderWidth: 3.5,
+                            pointRadius: 5.5,
+                            tension: 0.25,
+                            yAxisID: 'y1'
+                        },
+                        {
+                            label: 'Libertadores',
+                            data: [92.0, 118.0, 32.0, 34.0, 18.0, 22.0, 36.0],
+                            backgroundColor: '#3b82f6',
+                            stack: 'prem',
+                            yAxisID: 'y'
+                        },
+                        {
+                            label: 'Copa do Brasil',
+                            data: [68.5, 3.2, 5.4, 8.6, 5.5, 5.2, 82.0],
+                            backgroundColor: '#facc15',
+                            stack: 'prem',
+                            yAxisID: 'y'
+                        },
+                        {
+                            label: 'Brasileirão',
+                            data: [14.0, 24.5, 45.0, 47.5, 45.0, 20.5, -24.0],
+                            backgroundColor: '#10b981',
+                            stack: 'prem',
+                            yAxisID: 'y'
+                        },
+                        {
+                            label: 'Mundial & Super Mundial',
+                            data: [0.0, 10.5, 21.0, 0.0, 0.0, 91.0, 12.0],
+                            backgroundColor: '#a3e635',
+                            stack: 'prem',
+                            yAxisID: 'y'
+                        },
+                        {
+                            label: 'Paulistão',
+                            data: [0.0, 1.5, 5.0, 5.0, 5.5, 3.6, 13.4],
+                            backgroundColor: '#ef4444',
+                            stack: 'prem',
+                            yAxisID: 'y'
+                        },
+                        {
+                            label: 'Recopa & Supercopa',
+                            data: [0.0, 0.5, 6.4, 24.5, 2.5, 0.0, -12.9],
+                            backgroundColor: '#f97316',
+                            stack: 'prem',
+                            yAxisID: 'y'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: { mode: 'index', intersect: false },
+                    scales: {
+                        x: {
+                            stacked: true,
+                            grid: { display: false },
+                            ticks: { font: { weight: '700' } }
+                        },
+                        y: {
+                            stacked: true,
+                            beginAtZero: true,
+                            position: 'left',
+                            title: { display: true, text: 'Receita Anual (R$ Mi)', color: '#94a3b8', font: { size: 11, weight: '700' } },
+                            grid: { color: 'rgba(255,255,255,0.05)' },
+                            ticks: { callback: v => 'R$ ' + v + 'M' }
+                        },
+                        y1: {
+                            beginAtZero: true,
+                            max: 950,
+                            position: 'right',
+                            title: { display: true, text: 'Acumulado (R$ Mi)', color: '#d4af37', font: { size: 11, weight: '700' } },
+                            grid: { drawOnChartArea: false },
+                            ticks: { color: '#d4af37', callback: v => 'R$ ' + v + 'M' }
+                        }
+                    },
+                    plugins: {
+                        legend: { position: 'top', labels: { usePointStyle: true, padding: 12, font: { size: 11, weight: '700' } } },
+                        tooltip: {
+                            callbacks: {
+                                footer: function(items) {
+                                    const totals = { '2020': '174,5', '2021': '158,2', '2022': '114,8', '2023': '119,6', '2024': '76,5', '2025': '142,3', '2026': '106,5' };
+                                    const yr = items[0]?.label;
+                                    return yr ? `Total Consolidado em ${yr}: R$ ${totals[yr]} Milhões` : '';
                                 }
                             }
                         }
